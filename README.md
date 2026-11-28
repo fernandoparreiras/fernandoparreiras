@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard.svg?v=46056781503" alt="Fernando Parreiras — exact GitHub activity counts, data provenance, human-centered AI, engineering evidence, and public knowledge" width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard.svg?v=46174694410" alt="Fernando Parreiras — exact GitHub activity counts, data provenance, human-centered AI, engineering evidence, and public knowledge" width="100%" />
 
 <br />
 <br />
@@ -25,18 +25,18 @@ I turn complex business problems into practical AI products and operating system
 ## GitHub activity
 
 <!-- profile-metrics:start -->
-Updated **2026-11-27** · [exact UTC window and JSON](assets/profile-metrics.json) · daily refresh at **07:17 America/Sao_Paulo**.
+Updated **2026-11-28** · [exact UTC window and JSON](assets/profile-metrics.json) · daily refresh at **07:17 America/Sao_Paulo**.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
-| Profile contributions | 21,580 |
-| Anonymized private contributions | 21,268 |
-| API-visible commits | 201 |
+| Profile contributions | 21,613 |
+| Anonymized private contributions | 21,300 |
+| API-visible commits | 202 |
 | API-visible authored pull requests | 95 |
 | API-visible authored issues | 13 |
 | API-visible formal PR reviews | 1 |
-| Active days | 246 |
-| Current / longest streak | 17 / 35 days |
+| Active days | 247 |
+| Current / longest streak | 18 / 35 days |
 | Public owner repositories / stars | 2 / 2 |
 | Followers | 16 |
 
