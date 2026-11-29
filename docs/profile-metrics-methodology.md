@@ -1,12 +1,12 @@
 # Profile metrics — methodology and disclosure
 
-> Evidence cut: 2026-11-16. This document explains the public dashboard at the top of Fernando Parreiras' GitHub profile. It is a measurement contract, not a productivity score.
+> This document defines the sources and scope of the activity figures on Fernando Parreiras' GitHub profile.
 
 ## Update policy
 
 The dashboard is scheduled daily at 10:17 UTC (**07:17 America/Sao_Paulo**) and can also be refreshed on demand. GitHub may delay scheduled workflows. Each successful refresh updates:
 
-- `assets/profile-dashboard.svg`, the human-readable visual;
+- `assets/profile-dashboard-editorial.svg`, the visual dashboard;
 - `assets/profile-metrics.json`, the machine-readable snapshot;
 - the dashboard URL in `README.md`, with a cache key tied to the workflow run;
 - a plain-text Markdown metrics table in `README.md`, generated from the same snapshot for accessible reading.

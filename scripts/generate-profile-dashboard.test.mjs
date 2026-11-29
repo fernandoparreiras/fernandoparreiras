@@ -21,7 +21,7 @@ async function generate(t, counts, { previous, markers = true } = {}) {
     date: `2026-11-${13 + index}`,
     contributionCount,
     weekday: (5 + index) % 7,
-    color: contributionCount ? "#39d353" : "#0f172a",
+      contributionLevel: contributionCount ? "FIRST_QUARTILE" : "NONE",
   }));
   const total = counts.reduce((sum, count) => sum + count, 0);
   const wrapper = `
@@ -66,7 +66,7 @@ async function generate(t, counts, { previous, markers = true } = {}) {
   return {
     metrics: JSON.parse(await fs.readFile(path.join(directory, "assets/profile-metrics.json"), "utf8")),
     readme: await fs.readFile(path.join(directory, "README.md"), "utf8"),
-    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard.svg"), "utf8"),
+    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard-editorial.svg"), "utf8"),
   };
 }
 
@@ -83,7 +83,7 @@ test("an interrupted streak stays zero and unclassified private activity is not 
   assert.match(readme, /Profile contributions \| 4/);
   assert.match(readme, /API-visible authored pull requests \| 0/);
   assert.match(readme, /Updated \*\*2026-11-16\*\*/);
-  assert.match(readme, /profile-dashboard\.svg\?v=synthetic-run/);
+  assert.match(readme, /profile-dashboard-editorial\.svg\?v=synthetic-run/);
   assert.equal((readme.match(/<!-- profile-metrics:start -->/g) || []).length, 1);
 });
 

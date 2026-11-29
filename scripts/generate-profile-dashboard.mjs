@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 
 const USERNAME = process.env.PROFILE_USERNAME || "fernandoparreiras";
 const TOKEN = process.env.PROFILE_STATS_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard.svg";
+const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard-editorial.svg";
 const METRICS_OUT = process.env.PROFILE_METRICS_OUT || "assets/profile-metrics.json";
 const README_PATH = process.env.PROFILE_README_PATH || "README.md";
 const UPDATE_README = process.env.PROFILE_UPDATE_README === "1";
@@ -12,84 +12,72 @@ const PROJECTS = [
     tagline: "Engineering harness + delivery integrity",
     stage: "Alpha 3.3",
     evidence: "Public architecture map",
-    color: "#60a5fa",
   },
   {
     name: "Forge Base Skills",
     tagline: "Progressive team engineering practices",
-    stage: "Distribution 0.2.0",
-    evidence: "Seven skills + release provenance",
-    color: "#7dd3fc",
+    stage: "Team distribution 0.3.0",
+    evidence: "Eight skills + release provenance",
   },
   {
     name: "Trustyu CRM",
     tagline: "Vertical operations product",
     stage: "Evidence per contract",
     evidence: "Private implementation context",
-    color: "#22c55e",
   },
   {
     name: "Hub Agents",
     tagline: "Multi-tenant product-agent runtime",
     stage: "Capability-specific",
     evidence: "Private implementation context",
-    color: "#a78bfa",
   },
   {
     name: "Trustyu AI Works",
     tagline: "Agent, workflow and function platform",
     stage: "Development",
     evidence: "Five compiled resource kinds",
-    color: "#facc15",
   },
   {
     name: "Trustyu Score",
     tagline: "Human-led, AI-assisted assessment",
     stage: "Professional-assisted",
-    evidence: "Core 3.0 + assisted review candidate",
-    color: "#fb7185",
+    evidence: "Core 3.0.0 + assisted composition 3.10.1",
   },
   {
     name: "Trustyu Lens",
     tagline: "Problem and solution diagnosis",
     stage: "Professional-assisted",
     evidence: "Method + versioned brief",
-    color: "#2dd4bf",
   },
   {
     name: "Process Intelligence",
     tagline: "LLM process mapping and BPMN specs",
     stage: "POC",
     evidence: "Public claims stay bounded",
-    color: "#38bdf8",
   },
   {
     name: "NEEDYU V2",
     tagline: "Meeting memory and tenant-safe AI",
     stage: "Pre-launch development",
-    evidence: "Implementation slices, no GA claim",
-    color: "#22c55e",
+    evidence: "Public early access interest",
   },
   {
     name: "Personal Knowledge Hub",
     tagline: "Articles, talks and Docks publishing",
     stage: "Public website",
     evidence: "Public source + delivery contracts",
-    color: "#f97316",
   },
   {
     name: "Tech Human",
     tagline: "AI literacy, leadership and governance",
     stage: "Professional-assisted",
     evidence: "Public offerings and knowledge",
-    color: "#d8ff57",
   },
   {
     name: "POR.life",
     tagline: "Faith, purpose and authorial knowledge",
     stage: "Public initiative",
     evidence: "Public site + editorial contexts",
-    color: "#c4b5fd",
   },
 ];
 const FAITH_STATEMENT = "Jesus Christ at the center | CEO | POR.life";
@@ -125,7 +113,7 @@ query ProfileDashboard($login: String!, $from: DateTime!, $to: DateTime!) {
           contributionDays {
             date
             contributionCount
-            color
+            contributionLevel
             weekday
           }
         }
@@ -347,136 +335,140 @@ function points(values, x, y, width, height) {
     .join(" ");
 }
 
-function metricCard({ x, y, title, value, change, color, values }) {
-  const line = values?.length > 1 ? points(values, 22, 92, 172, 42) : null;
+function metricCard({ x, title, value, detail, values }) {
+  const line = values?.length > 1 ? points(values, 16, 95, 150, 26) : null;
   return `
-    <g transform="translate(${x} ${y})">
-      <rect class="mini-card" x="0" y="0" width="216" height="158" rx="14"/>
-      <text class="muted" x="20" y="32" font-size="13">${escapeXml(title)}</text>
-      <text class="title" x="20" y="68" font-size="30">${escapeXml(value)}</text>
-      <text fill="${color}" x="20" y="91" font-size="13" font-family="Inter, ui-sans-serif, system-ui">${escapeXml(change)}</text>
-      ${line ? `<polyline points="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : `<text class="muted" x="20" y="127" font-size="12">Current public snapshot</text>`}
+    <g transform="translate(${x} 20)">
+      <rect class="panel" width="182" height="138" rx="10"/>
+      <text class="body" x="16" y="28">${escapeXml(title)}</text>
+      <text class="number" x="16" y="63" font-size="32">${escapeXml(value)}</text>
+      <text class="muted small" x="16" y="85">${escapeXml(detail)}</text>
+      ${line ? `<line class="rule" x1="16" y1="121" x2="166" y2="121"/>
+      <polyline class="chart-line" points="${line}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<text class="muted small" x="16" y="117">Current public snapshot</text>`}
     </g>`;
 }
 
-function pulseCard({ x, y, title, value, detail, color }) {
+function pulseCard({ x, y, title, value, detail }) {
   return `
     <g transform="translate(${x} ${y})">
-      <rect class="mini-card" x="0" y="0" width="168" height="104" rx="14"/>
-      <circle cx="22" cy="26" r="6" fill="${color}"/>
-      <text class="muted" x="40" y="31" font-size="13">${escapeXml(title)}</text>
-      <text class="title" x="18" y="66" font-size="27">${escapeXml(value)}</text>
-      <text class="muted" x="18" y="88" font-size="12">${escapeXml(detail)}</text>
+      <rect class="panel" width="182" height="82" rx="10"/>
+      <text class="body" x="15" y="23">${escapeXml(title)}</text>
+      <text class="number" x="15" y="50" font-size="24">${escapeXml(value)}</text>
+      <text class="muted small" x="15" y="71">${escapeXml(detail)}</text>
     </g>`;
-}
-
-function mixAxisLength(percent) {
-  return percent > 0 ? Math.max(10, (percent / 100) * 164) : 0;
 }
 
 function contributionMixCard({ x, y, mix, total }) {
-  const centerX = 252;
-  const centerY = 136;
-  const commits = mixAxisLength(mix.commits.percent);
-  const issues = mixAxisLength(mix.issues.percent);
-  const reviews = mixAxisLength(mix.reviews.percent);
-  const prs = mixAxisLength(mix.pullRequests.percent);
-
+  const centerX = 197;
+  const centerY = 154;
+  const horizontalExtent = 98;
+  const verticalExtent = 42;
+  const marks = [
+    { percent: mix.commits.percent, dx: -horizontalExtent, dy: 0 },
+    { percent: mix.issues.percent, dx: horizontalExtent, dy: 0 },
+    { percent: mix.reviews.percent, dx: 0, dy: -verticalExtent },
+    { percent: mix.pullRequests.percent, dx: 0, dy: verticalExtent },
+  ];
   return `
     <g transform="translate(${x} ${y})">
-      <rect class="panel" x="0" y="0" width="500" height="260" rx="16"/>
-      <text class="title" x="24" y="34" font-size="22">Contribution Mix</text>
-      <text class="muted" x="24" y="58" font-size="13">${escapeXml(fmt(total))} API-visible classified actions, last 12 months</text>
-      <line x1="92" y1="${centerY}" x2="420" y2="${centerY}" stroke="#1f3b35" stroke-width="2"/>
-      <line x1="${centerX}" y1="58" x2="${centerX}" y2="220" stroke="#1f3b35" stroke-width="2"/>
-      <line x1="${centerX}" y1="${centerY}" x2="${(centerX - commits).toFixed(1)}" y2="${centerY}" stroke="#39d353" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${centerX}" y1="${centerY}" x2="${(centerX + issues).toFixed(1)}" y2="${centerY}" stroke="#39d353" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${centerX}" y1="${centerY}" x2="${centerX}" y2="${(centerY - reviews).toFixed(1)}" stroke="#39d353" stroke-width="3" stroke-linecap="round"/>
-      <line x1="${centerX}" y1="${centerY}" x2="${centerX}" y2="${(centerY + prs).toFixed(1)}" stroke="#39d353" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="${centerX}" cy="${centerY}" r="8" fill="#22c55e" fill-opacity="0.18"/>
-      <circle cx="${centerX}" cy="${centerY}" r="4" fill="#86efac"/>
-      <circle cx="${(centerX - commits).toFixed(1)}" cy="${centerY}" r="4" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-      <circle cx="${(centerX + issues).toFixed(1)}" cy="${centerY}" r="4" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-      <circle cx="${centerX}" cy="${(centerY - reviews).toFixed(1)}" r="4" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-      <circle cx="${centerX}" cy="${(centerY + prs).toFixed(1)}" r="4" fill="#86efac" stroke="#22c55e" stroke-width="2"/>
-      <text class="muted" x="106" y="${centerY - 10}" font-size="12" text-anchor="middle">${mix.commits.percent}%</text>
-      <text class="muted" x="106" y="${centerY + 8}" font-size="12" text-anchor="middle">Commits</text>
-      <text class="muted" x="408" y="${centerY - 10}" font-size="12" text-anchor="middle">${mix.issues.percent}%</text>
-      <text class="muted" x="408" y="${centerY + 8}" font-size="12" text-anchor="middle">Issues</text>
-      <text class="muted" x="${centerX}" y="78" font-size="12" text-anchor="middle">${mix.reviews.percent}%</text>
-      <text class="muted" x="${centerX}" y="96" font-size="12" text-anchor="middle">PR reviews</text>
-      <text class="muted" x="${centerX}" y="112" font-size="11" text-anchor="middle">GitHub-counted</text>
-      <text class="muted" x="${centerX}" y="204" font-size="12" text-anchor="middle">${mix.pullRequests.percent}%</text>
-      <text class="muted" x="${centerX}" y="222" font-size="12" text-anchor="middle">Pull requests</text>
+      <rect class="panel" width="394" height="270" rx="10"/>
+      <text class="subtitle" x="18" y="31">Contribution Mix</text>
+      <text class="muted small" x="18" y="52">${fmt(total)} API-visible classified actions, last 12 months</text>
+      <line class="rule" x1="${centerX - horizontalExtent}" y1="${centerY}" x2="${centerX + horizontalExtent}" y2="${centerY}"/>
+      <line class="rule" x1="${centerX}" y1="${centerY - verticalExtent}" x2="${centerX}" y2="${centerY + verticalExtent}"/>
+      ${marks.filter(({ percent }) => percent > 0).map(({ percent, dx, dy }) => {
+        const endX = centerX + dx * percent / 100;
+        const endY = centerY + dy * percent / 100;
+        return `<line class="chart-line" x1="${centerX}" y1="${centerY}" x2="${endX}" y2="${endY}" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="chart-mark" cx="${endX}" cy="${endY}" r="3"/>`;
+      }).join("")}
+      <circle class="chart-mark" cx="${centerX}" cy="${centerY}" r="3"/>
+      <text class="number" x="24" y="142" font-size="17">${mix.commits.percent}%</text>
+      <text class="muted small" x="24" y="169">Commits</text>
+      <text class="number" x="370" y="142" font-size="17" text-anchor="end">${mix.issues.percent}%</text>
+      <text class="muted small" x="370" y="169" text-anchor="end">Issues</text>
+      <text class="muted small" x="${centerX}" y="83" text-anchor="middle">PR reviews · GitHub-counted</text>
+      <text class="number" x="${centerX}" y="110" font-size="17" text-anchor="middle">${mix.reviews.percent}%</text>
+      <text class="number" x="${centerX}" y="240" font-size="17" text-anchor="middle">${mix.pullRequests.percent}%</text>
+      <text class="muted small" x="${centerX}" y="259" text-anchor="middle">Pull requests</text>
     </g>`;
 }
 
-function scopeMetric({ x, title, value, detail, color }) {
+function provenanceCard({ updated }) {
+  const scopes = [
+    ["Window", "12 months", "Rolling UTC interval"],
+    ["Contributions", "Profile-wide", "Private details anonymized"],
+    ["Repositories", "Public only", "Owner repos + languages"],
+    ["Quality Evidence", "Not published", "Private by design"],
+  ];
   return `
-      <g transform="translate(${x} 84)">
-        <circle cx="0" cy="0" r="6" fill="${color}"/>
-        <text class="muted" x="18" y="5" font-size="13">${escapeXml(title)}</text>
-        <text class="title" x="0" y="50" font-size="24">${escapeXml(value)}</text>
-        <text class="muted" x="0" y="76" font-size="12">${escapeXml(detail)}</text>
-      </g>`;
-}
-
-function provenanceCard({ x, y, updated }) {
-  return `
-    <g transform="translate(${x} ${y})">
-      <rect class="panel" x="0" y="0" width="1090" height="190" rx="16"/>
-      <text class="title" x="24" y="34" font-size="24">Metrics &amp; Data Provenance</text>
-      <text class="muted" x="326" y="34" font-size="14">GitHub API · generated ${escapeXml(updated)} BRT</text>
-      <text class="muted" x="24" y="58" font-size="13">Exact counts where available; private activity stays anonymized; unavailable evidence is never presented as zero.</text>
-      ${scopeMetric({ x: 38, title: "Window", value: "12 months", detail: "rolling UTC interval", color: "#22c55e" })}
-      ${scopeMetric({ x: 292, title: "Contributions", value: "Profile-wide", detail: "private details anonymized", color: "#60a5fa" })}
-      ${scopeMetric({ x: 546, title: "Repositories", value: "Public only", detail: "owner repos + languages", color: "#facc15" })}
-      ${scopeMetric({ x: 800, title: "Quality Evidence", value: "Not published", detail: "private-by-design, not zero", color: "#fb7185" })}
+    <g transform="translate(28 1379)">
+      <text class="heading" x="0" y="0">Metrics &amp; Data Provenance</text>
+      <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated ${escapeXml(updated)} BRT</text>
+      <rect class="panel" x="0" y="20" width="776" height="144" rx="10"/>
+      <text class="muted small" x="18" y="47">Exact counts where available. Private details are anonymized and missing evidence is never shown as zero.</text>
+      <line class="rule" x1="18" y1="62" x2="758" y2="62"/>
+      ${scopes.map(([title, value, detail], index) => `
+      <g transform="translate(${18 + index * 191} 91)">
+        <text class="body" x="0" y="0">${title}</text>
+        <text class="number" x="0" y="29" font-size="23">${value}</text>
+        <text class="muted small" x="0" y="51">${detail}</text>
+      </g>`).join("")}
     </g>`;
 }
 
 function projectCard(project, index) {
-  const col = index % 3;
-  const row = Math.floor(index / 3);
-  const x = col * 358;
-  const y = row * 208;
-  const stageWidth = Math.min(250, Math.max(74, project.stage.length * 7 + 26));
-
+  const x = (index % 2) * 394;
+  const y = Math.floor(index / 2) * 125;
   return `
     <g transform="translate(${x} ${y})">
-      <rect class="mini-card" x="0" y="0" width="330" height="184" rx="16"/>
-      <circle cx="32" cy="36" r="18" fill="${project.color}" fill-opacity="0.12" stroke="${project.color}" stroke-width="2"/>
-      <text fill="${project.color}" x="32" y="42" font-size="20" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui" font-weight="800">${index + 1}</text>
-      <text class="title" x="22" y="76" font-size="21">${escapeXml(project.name)}</text>
-      <text class="muted" x="22" y="102" font-size="13">${escapeXml(project.tagline)}</text>
-      <text class="muted" x="22" y="123" font-size="12">${escapeXml(project.evidence)}</text>
-      <rect x="22" y="136" width="${stageWidth}" height="24" rx="12" fill="${project.color}" fill-opacity="0.12" stroke="${project.color}" stroke-opacity="0.72"/>
-      <text fill="${project.color}" x="35" y="153" font-size="12" font-family="Inter, ui-sans-serif, system-ui" font-weight="700">${escapeXml(project.stage)}</text>
-      <text class="muted" x="22" y="176" font-size="11">Evidence-qualified public stage</text>
+      <rect class="panel" width="382" height="113" rx="10"/>
+      <text class="subtitle" x="16" y="28">${escapeXml(project.name)}</text>
+      <text class="body" x="16" y="52">${escapeXml(project.tagline)}</text>
+      <text class="muted small" x="16" y="74">${escapeXml(project.evidence)}</text>
+      <text class="accent small" x="16" y="97">${escapeXml(project.stage)}</text>
     </g>`;
 }
 
 function languageRow(lang, index) {
-  const y = 48 + index * 36;
-  const width = Math.max(8, Math.round((lang.pct / 100) * 212));
-  const x = 620;
+  const y = 52 + index * 32;
+  const width = (lang.pct / 100) * 112;
   return `
-    <text class="text" x="${x + 24}" y="${y}" font-size="14">${escapeXml(lang.name)}</text>
-    <rect class="track" x="${x + 150}" y="${y - 11}" width="212" height="9" rx="5"/>
-    <rect x="${x + 150}" y="${y - 11}" width="${width}" height="9" rx="5" fill="${lang.color}"/>
-    <text class="text" x="${x + 382}" y="${y}" font-size="14" text-anchor="end">${lang.pct.toFixed(1)}%</text>`;
+    <text class="body" x="18" y="${y}">${escapeXml(lang.name)}</text>
+    <rect class="track" x="185" y="${y - 10}" width="112" height="7" rx="3.5"/>
+    <rect class="chart-mark" x="185" y="${y - 10}" width="${width.toFixed(1)}" height="7" rx="3.5"/>
+    <text class="number" x="362" y="${y}" font-size="16" text-anchor="end">${lang.pct.toFixed(1)}%</text>`;
 }
 
-function contributionGrid(weeks, x, y) {
-  const size = 9;
-  const gap = 3;
+const calendarLevels = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
+
+function calendarCell(x, y, level) {
+  return `<rect class="heat-${level}" x="${x}" y="${y}" width="10" height="10" rx="2"/>`;
+}
+
+function contributionGrid(weeks) {
+  const step = 13;
+  const monthName = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
   const cells = [];
-  for (let wi = 0; wi < weeks.length; wi += 1) {
-    for (const day of weeks[wi].contributionDays) {
-      const cx = x + wi * (size + gap);
-      const cy = y + day.weekday * (size + gap);
-      const fill = day.contributionCount > 0 ? day.color : "#0f172a";
-      cells.push(`<rect x="${cx}" y="${cy}" width="${size}" height="${size}" rx="2" fill="${fill}" stroke="#1e293b" stroke-width="0.4"/>`);
+  let lastMonth = "";
+  let lastLabelX = -Infinity;
+  for (const [index, week] of weeks.entries()) {
+    const x = 58 + index * step;
+    for (const day of week.contributionDays) {
+      const month = day.date.slice(0, 7);
+      if (month !== lastMonth && x >= lastLabelX + 40 && x < 746) {
+        cells.push(`<text class="muted small" x="${x}" y="45">${monthName.format(new Date(day.date))}</text>`);
+        lastMonth = month;
+        lastLabelX = x;
+      }
+      cells.push(calendarCell(x, 53 + day.weekday * step, calendarLevels[day.contributionLevel] ?? (day.contributionCount ? 1 : 0)));
     }
   }
   return cells.join("\n");
@@ -575,141 +567,140 @@ const metricsDocument = {
 };
 const previousMetrics = await readPreviousMetrics(METRICS_OUT);
 validateMetrics(metricsDocument, days.length, previousMetrics);
-const PROJECTS_SECTION_Y = 1818;
-const SVG_HEIGHT = PROJECTS_SECTION_Y + Math.ceil(projects.length / 3) * 208 + 72;
-const svg = `<svg width="1200" height="${SVG_HEIGHT}" viewBox="0 0 1200 ${SVG_HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Fernando Parreiras live GitHub and AI architecture dashboard</title>
-  <desc id="desc">Fernando Parreiras profile dashboard: exact GitHub activity counts, explicit data provenance, human-centered AI, Trustyu Forge, agentic systems, durable memory, and evidence-qualified product stages.</desc>
-  <defs>
-    <radialGradient id="greenGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 90) rotate(136) scale(560 360)">
-      <stop stop-color="#22c55e" stop-opacity="0.28"/>
-      <stop offset="0.7" stop-color="#22c55e" stop-opacity="0.04"/>
-      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(170 110) rotate(40) scale(540 360)">
-      <stop stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="0.7" stop-color="#2563eb" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="heroLine" x1="0" x2="1" y1="0" y2="0">
-      <stop stop-color="#22c55e"/>
-      <stop offset="0.55" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#a78bfa"/>
-    </linearGradient>
-    <style>
-      .bg { fill: #020617; }
-      .panel { fill: #07111f; stroke: #223049; stroke-width: 1; }
-      .mini-card { fill: #08111f; stroke: #223049; stroke-width: 1; }
-      .chip { fill: #111c31; stroke: #24324a; stroke-width: 1; }
-      .track { fill: #1e293b; }
-      .muted { fill: #94a3b8; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-      .text { fill: #e5e7eb; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-      .title { fill: #f8fafc; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 800; }
-      .accent { fill: #86efac; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; }
-      .blue { fill: #7dd3fc; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; }
-      .purple { fill: #c4b5fd; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; }
-      .mono { fill: #cbd5e1; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
-    </style>
-  </defs>
+const PROJECTS_SECTION_Y = 1589;
+const SVG_HEIGHT = PROJECTS_SECTION_Y + 38 + Math.ceil(projects.length / 2) * 125 + 16;
+const stats = [
+  ["Total contributions (last year)", fmt(totalContributions)],
+  ["Private contributions", privateContributions > 0 ? fmt(privateContributions) : "Token gated"],
+  ["Public repositories", fmt(publicRepos)],
+  ["Followers", fmt(followers)],
+  ["Stars on public repositories", fmt(publicStars)],
+];
+const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Fernando Parreiras — GitHub activity and AI architecture</title>
+  <desc id="desc">Exact GitHub activity counts, contribution calendar, language and activity charts, data provenance, and public stages for twelve products. The profile README includes a text snapshot of the statistics.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    .bg { fill: #f8f7f3; }
+    .panel { fill: #fdfcf9; stroke: #dadbd3; }
+    .tint { fill: #eef2ec; stroke: #d4ded6; }
+    .rule { stroke: #cfd4cb; }
+    .heading, .subtitle, .number, .hero { fill: #202622; font-weight: 650; }
+    .heading { font-size: 25px; }
+    .subtitle { font-size: 20px; }
+    .number { font-variant-numeric: tabular-nums; }
+    .hero { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -1.5px; }
+    .body { fill: #343e37; font-size: 16px; }
+    .muted { fill: #525d54; }
+    .accent { fill: #2e5b4d; font-weight: 650; }
+    .small { font-size: 14px; }
+    .track, .heat-0 { fill: #e7eae3; }
+    .chart-line { stroke: #37705f; }
+    .chart-mark { fill: #37705f; }
+    .heat-1 { fill: #c9ddd0; }
+    .heat-2 { fill: #90b7a3; }
+    .heat-3 { fill: #5c8e79; }
+    .heat-4 { fill: #2d6353; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1b201d; }
+      .panel { fill: #212823; stroke: #3e4940; }
+      .tint { fill: #27372e; stroke: #405449; }
+      .rule { stroke: #4b584e; }
+      .heading, .subtitle, .number, .hero { fill: #f1f0e9; }
+      .body { fill: #e1e8de; }
+      .muted { fill: #b5c2b7; }
+      .accent { fill: #b6d9c7; }
+      .track, .heat-0 { fill: #344138; }
+      .chart-line { stroke: #a5caba; }
+      .chart-mark { fill: #a5caba; }
+      .heat-1 { fill: #446657; }
+      .heat-2 { fill: #628673; }
+      .heat-3 { fill: #8eb19b; }
+      .heat-4 { fill: #bbd4be; }
+    }
+  </style>
+  <rect class="bg" width="832" height="${SVG_HEIGHT}" rx="16"/>
 
-  <rect class="bg" width="1200" height="${SVG_HEIGHT}" rx="28"/>
-  <rect width="1200" height="${SVG_HEIGHT}" rx="28" fill="url(#greenGlow)"/>
-  <rect width="1200" height="${SVG_HEIGHT}" rx="28" fill="url(#blueGlow)"/>
-
-  <g transform="translate(54 48)">
-    <text class="muted" x="0" y="0" font-size="14" letter-spacing="3">FERNANDO PARREIRAS / FOUNDER / AI SYSTEMS ARCHITECT</text>
-    <text class="title" x="0" y="54" font-size="52">Building AI that serves people</text>
-    <text class="text" x="0" y="92" font-size="21">Founder @ Trustyu.ai · Tech Human · needyu.ai · POR.life</text>
-    <text class="muted" x="0" y="132" font-size="17">Agentic systems, durable memory and evidence-qualified engineering with human authority.</text>
-    <rect x="0" y="160" width="620" height="4" rx="2" fill="url(#heroLine)"/>
-
-    <g transform="translate(0 186)">
+  <g transform="translate(28 48)">
+    <text class="accent small" x="0" y="0" letter-spacing="1.4">FERNANDO PARREIRAS · FOUNDER · AI SYSTEMS ARCHITECT</text>
+    <text class="hero" x="0" y="59" font-size="51">Building AI that serves people</text>
+    <text class="body" x="0" y="91" style="font-size: 20px">Founder @ Trustyu.ai · Tech Human · needyu.ai · POR.life</text>
+    <text class="muted" x="0" y="121" font-size="16">Agentic systems, durable memory and evidence-qualified engineering with human authority.</text>
+    <g transform="translate(0 139)">
       ${[
-        ["Trustyu.ai", 112],
-        ["FORGE 3.3", 112],
-        ["AI Works", 104],
-        ["Agentic AI", 116],
-        ["Durable Memory", 146],
-        ["Evals", 78],
-        ["Human Gates", 126],
-      ].map(([label, width], i, chips) => {
-        const x = chips.slice(0, i).reduce((sum, [, chipWidth]) => sum + chipWidth + 12, 0);
-        return `<rect class="chip" x="${x}" y="0" width="${width}" height="34" rx="17"/><text class="${i % 3 === 0 ? "blue" : i % 3 === 1 ? "accent" : "purple"}" x="${x + 18}" y="22" font-size="13">${escapeXml(label)}</text>`;
+        ["Trustyu.ai", 96], ["FORGE 3.3", 105], ["AI Works", 91], ["Agentic AI", 105],
+        ["Durable Memory", 144], ["Evals", 61], ["Human Gates", 119],
+      ].map(([label, width], index, chips) => {
+        const x = chips.slice(0, index).reduce((sum, [, previousWidth]) => sum + previousWidth + 8, 0);
+        return `<rect class="panel" x="${x}" width="${width}" height="30" rx="5"/><text class="body" x="${x + width / 2}" y="20" text-anchor="middle">${escapeXml(label)}</text>`;
       }).join("")}
     </g>
-
-    <g transform="translate(0 242)">
-      <rect class="panel" x="0" y="0" width="1090" height="92" rx="16"/>
-      <text class="accent" x="28" y="36" font-size="18">${escapeXml(FAITH_STATEMENT)}</text>
-      <text class="text" x="28" y="66" font-size="16">Jesus Christ is my only Savior and true CEO. Every business, product, and decision is submitted to Him.</text>
-      <text class="purple" x="1048" y="36" font-size="15" text-anchor="end">${escapeXml(FAITH_REFERENCES)}</text>
-      <text class="muted" x="1048" y="66" font-size="13" text-anchor="end">Faith and work, united by purpose.</text>
+    <g transform="translate(0 188)">
+      <rect class="tint" width="776" height="113" rx="10"/>
+      <text class="accent" x="18" y="29" font-size="17">${escapeXml(FAITH_STATEMENT)}</text>
+      <text class="muted small" x="758" y="29" text-anchor="end">${escapeXml(FAITH_REFERENCES)}</text>
+      <text class="body" x="18" y="58">Jesus Christ is my only Savior and true CEO. Every business, product, and decision</text>
+      <text class="body" x="18" y="81">is submitted to Him.</text>
+      <text class="muted small" x="758" y="94" text-anchor="end">Faith and work, united by purpose.</text>
     </g>
   </g>
 
-  <g transform="translate(54 438)">
-    <text class="title" x="0" y="0" font-size="24">GitHub Stats</text>
-    <rect class="panel" x="0" y="22" width="520" height="218" rx="16"/>
-    <text class="muted" x="26" y="68" font-size="15">Total Contributions (last year)</text>
-    <text class="accent" x="482" y="68" font-size="16" text-anchor="end">${fmt(totalContributions)}</text>
-    <text class="muted" x="26" y="104" font-size="15">Private Contributions</text>
-    <text class="accent" x="482" y="104" font-size="16" text-anchor="end">${privateContributions > 0 ? fmt(privateContributions) : "Token gated"}</text>
-    <text class="muted" x="26" y="140" font-size="15">Public Repositories</text>
-    <text class="accent" x="482" y="140" font-size="16" text-anchor="end">${fmt(publicRepos)}</text>
-    <text class="muted" x="26" y="176" font-size="15">Followers</text>
-    <text class="accent" x="482" y="176" font-size="16" text-anchor="end">${fmt(followers)}</text>
-    <text class="muted" x="26" y="212" font-size="15">Stars on Public Repositories</text>
-    <text class="accent" x="482" y="212" font-size="16" text-anchor="end">${fmt(publicStars)}</text>
-
-    <text class="title" x="620" y="0" font-size="24">Public Repository Languages</text>
-    <rect class="panel" x="620" y="22" width="470" height="218" rx="16"/>
-    ${languages.map(languageRow).join("")}
+  <g transform="translate(28 394)">
+    <text class="heading" x="0" y="0">GitHub Stats</text>
+    <rect class="panel" x="0" y="20" width="382" height="178" rx="10"/>
+    ${stats.map(([label, value], index) => `
+    <text class="body" x="18" y="${52 + index * 32}">${escapeXml(label)}</text>
+    <text class="number" x="362" y="${52 + index * 32}" text-anchor="end" font-size="18">${escapeXml(value)}</text>
+    ${index < stats.length - 1 ? `<line class="rule" x1="18" y1="${63 + index * 32}" x2="364" y2="${63 + index * 32}"/>` : ""}`).join("")}
+    <g transform="translate(394)">
+      <text class="heading" x="0" y="0">Public Repository Languages</text>
+      <rect class="panel" x="0" y="20" width="382" height="178" rx="10"/>
+      ${languages.length ? languages.map(languageRow).join("") : `<text class="muted small" x="18" y="52">No public language data</text>`}
+    </g>
   </g>
 
-  <g transform="translate(54 734)">
-    <text class="title" x="0" y="0" font-size="24">Contributions (last year)</text>
-    <rect class="panel" x="0" y="22" width="1090" height="170" rx="16"/>
-    <text class="muted" x="28" y="62" font-size="13">Mon</text>
-    <text class="muted" x="28" y="98" font-size="13">Wed</text>
-    <text class="muted" x="28" y="134" font-size="13">Fri</text>
-    ${contributionGrid(weeks, 78, 48)}
-    <text class="muted" x="836" y="146" font-size="13">Less</text>
-    <rect x="878" y="137" width="10" height="10" rx="2" fill="#0f172a"/>
-    <rect x="894" y="137" width="10" height="10" rx="2" fill="#0e4429"/>
-    <rect x="910" y="137" width="10" height="10" rx="2" fill="#006d32"/>
-    <rect x="926" y="137" width="10" height="10" rx="2" fill="#26a641"/>
-    <rect x="942" y="137" width="10" height="10" rx="2" fill="#39d353"/>
-    <text class="muted" x="962" y="146" font-size="13">More</text>
-    <text class="muted" x="850" y="184" font-size="13">Updated ${updated}</text>
+  <g transform="translate(28 637)">
+    <text class="heading" x="0" y="0">Contributions (last year)</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Updated ${updated} BRT</text>
+    <rect class="panel" x="0" y="20" width="776" height="150" rx="10"/>
+    <text class="muted small" x="16" y="76">Mon</text>
+    <text class="muted small" x="16" y="102">Wed</text>
+    <text class="muted small" x="16" y="128">Fri</text>
+    ${contributionGrid(weeks)}
+    <text class="muted small" x="599" y="155">Less</text>
+    ${Object.values(calendarLevels).map((level) => calendarCell(638 + level * 16, 145, level)).join("")}
+    <text class="muted small" x="722" y="155">More</text>
   </g>
 
-  <g transform="translate(54 980)">
-    <text class="title" x="0" y="-26" font-size="24">Activity Overview</text>
-    ${metricCard({ x: 0, y: 0, title: "Contributions", value: fmt(totalContributions), change: "last 12 months", color: "#22c55e", values: contributionSeries })}
-    ${metricCard({ x: 242, y: 0, title: "Pull Requests", value: fmt(totalPrs), change: "API-visible authored", color: "#a78bfa", values: prSeries })}
-    ${metricCard({ x: 484, y: 0, title: "Issues", value: fmt(totalIssues), change: "API-visible authored", color: "#facc15", values: issueSeries })}
-    ${metricCard({ x: 726, y: 0, title: "Repositories", value: fmt(publicRepos), change: "public owner repos", color: "#60a5fa", values: [] })}
-    <text class="muted" x="760" y="148" font-size="13">Daily + on-demand refresh</text>
+  <g transform="translate(28 852)">
+    <text class="heading" x="0" y="0">Activity Overview</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Daily + on-demand refresh</text>
+    ${metricCard({ x: 0, title: "Contributions", value: fmt(totalContributions), detail: "Last 12 months", values: contributionSeries })}
+    ${metricCard({ x: 198, title: "Pull Requests", value: fmt(totalPrs), detail: "API-visible authored", values: prSeries })}
+    ${metricCard({ x: 396, title: "Issues", value: fmt(totalIssues), detail: "API-visible authored", values: issueSeries })}
+    ${metricCard({ x: 594, title: "Repositories", value: fmt(publicRepos), detail: "Public owner repos" })}
   </g>
 
-  <g transform="translate(54 1188)">
-    <text class="title" x="0" y="-26" font-size="24">Git Pulse</text>
-    <text class="muted" x="120" y="-26" font-size="14">last 12 months</text>
-    ${pulseCard({ x: 0, y: 0, title: "Commits", value: fmt(totalCommits), detail: "API-visible activity", color: "#22c55e" })}
-    ${pulseCard({ x: 184, y: 0, title: "PR Reviews", value: fmt(totalReviews), detail: "API-visible reviews", color: "#38bdf8" })}
-    ${pulseCard({ x: 368, y: 0, title: "Active Days", value: fmt(activeDays), detail: `${Math.round((activeDays / days.length) * 100)}% of days`, color: "#a78bfa" })}
-    ${pulseCard({ x: 0, y: 120, title: "Avg Active Day", value: averageActiveDay.toFixed(1), detail: "contributions/day", color: "#facc15" })}
-    ${pulseCard({ x: 184, y: 120, title: "Best Day", value: fmt(bestDay.contributionCount), detail: dateLabel(bestDay.date), color: "#fb7185" })}
-    ${pulseCard({ x: 368, y: 120, title: "Current Streak", value: `${fmt(currentStreak)}d`, detail: `longest ${fmt(longestStreak)}d`, color: "#60a5fa" })}
-    ${contributionMixCard({ x: 590, y: -38, mix: contributionMix, total: contributionMixTotal })}
+  <g transform="translate(28 1055)">
+    <text class="heading" x="0" y="0">Git Pulse</text>
+    <text class="muted small" x="114" y="0">Last 12 months</text>
+    ${pulseCard({ x: 0, y: 20, title: "Commits", value: fmt(totalCommits), detail: "API-visible activity" })}
+    ${pulseCard({ x: 191, y: 20, title: "PR Reviews", value: fmt(totalReviews), detail: "API-visible reviews" })}
+    ${pulseCard({ x: 0, y: 114, title: "Active Days", value: fmt(activeDays), detail: `${Math.round((activeDays / days.length) * 100)}% of days` })}
+    ${pulseCard({ x: 191, y: 114, title: "Avg Active Day", value: averageActiveDay.toFixed(1), detail: "Contributions/day" })}
+    ${pulseCard({ x: 0, y: 208, title: "Best Day", value: fmt(bestDay.contributionCount), detail: dateLabel(bestDay.date) })}
+    ${pulseCard({ x: 191, y: 208, title: "Current Streak", value: `${fmt(currentStreak)}d`, detail: `Longest ${fmt(longestStreak)}d` })}
+    ${contributionMixCard({ x: 382, y: 20, mix: contributionMix, total: contributionMixTotal })}
   </g>
 
-  ${provenanceCard({ x: 54, y: 1568, updated })}
+  ${provenanceCard({ updated })}
 
-  <g transform="translate(54 ${PROJECTS_SECTION_Y})">
-    <text class="title" x="0" y="-28" font-size="24">Architecture &amp; Product Contexts</text>
-    <text class="muted" x="1090" y="-28" font-size="14" text-anchor="end">Public context + evidence-qualified stage</text>
-    ${projects.map(projectCard).join("")}
+  <g transform="translate(28 ${PROJECTS_SECTION_Y})">
+    <text class="heading" x="0" y="0">Architecture &amp; Product Contexts</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Public context + evidence-qualified stage</text>
+    <g transform="translate(0 20)">
+      ${projects.map(projectCard).join("")}
+    </g>
   </g>
 </svg>`;
 
@@ -738,7 +729,7 @@ if (UPDATE_README) {
     throw new Error(`Could not find the metrics snapshot markers in ${README_PATH}`);
   }
   const snapshot = `<!-- profile-metrics:start -->
-Updated **${updated}** · [exact UTC window and JSON](assets/profile-metrics.json) · daily refresh at **07:17 America/Sao_Paulo**.
+Updated **${updated}** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
