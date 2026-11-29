@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T02:22:54.216Z",
-  "generatedLocalDate": "2026-11-28",
+  "generatedAt": "2026-11-29T18:40:44.189Z",
+  "generatedLocalDate": "2026-11-29",
   "displayTimeZone": "America/Sao_Paulo",
   "window": {
-    "from": "2025-11-29T02:22:54.216Z",
-    "to": "2026-11-29T02:22:54.216Z",
+    "from": "2025-11-29T18:40:44.189Z",
+    "to": "2026-11-29T18:40:44.189Z",
     "basis": "rolling-12-months-utc"
   },
   "scope": {
@@ -16,10 +16,10 @@
     "qualityEvidence": "Not published from private repositories; absence is not reported as zero"
   },
   "github": {
-    "contributions": 21727,
-    "privateContributions": 21411,
-    "commits": 204,
-    "pullRequests": 96,
+    "contributions": 21798,
+    "privateContributions": 21480,
+    "commits": 205,
+    "pullRequests": 97,
     "issues": 13,
     "pullRequestReviews": 1,
     "activeDays": 248,

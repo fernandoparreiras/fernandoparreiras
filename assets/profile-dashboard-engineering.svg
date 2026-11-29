@@ -69,10 +69,10 @@
     <rect class="panel" x="0" y="20" width="382" height="178" rx="10"/>
 
     <text class="body" x="18" y="52">Total contributions (last year)</text>
-    <text class="number" x="362" y="52" text-anchor="end" font-size="18">21,727</text>
+    <text class="number" x="362" y="52" text-anchor="end" font-size="18">21,798</text>
     <line class="rule" x1="18" y1="63" x2="364" y2="63"/>
     <text class="body" x="18" y="84">Private contributions</text>
-    <text class="number" x="362" y="84" text-anchor="end" font-size="18">21,411</text>
+    <text class="number" x="362" y="84" text-anchor="end" font-size="18">21,480</text>
     <line class="rule" x1="18" y1="95" x2="364" y2="95"/>
     <text class="body" x="18" y="116">Public repositories</text>
     <text class="number" x="362" y="116" text-anchor="end" font-size="18">2</text>
@@ -106,7 +106,7 @@
 
   <g transform="translate(28 637)">
     <text class="heading" x="0" y="0">Contributions (last year)</text>
-    <text class="muted small" x="776" y="0" text-anchor="end">Updated 2026-11-28 BRT</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Updated 2026-11-29 BRT</text>
     <rect class="panel" x="0" y="20" width="776" height="150" rx="10"/>
     <text class="muted small" x="16" y="76">Mon</text>
     <text class="muted small" x="16" y="102">Wed</text>
@@ -501,19 +501,19 @@
     <g transform="translate(0 20)">
       <rect class="panel" width="182" height="138" rx="10"/>
       <text class="body" x="16" y="28">Contributions</text>
-      <text class="number" x="16" y="63" font-size="32">21,727</text>
+      <text class="number" x="16" y="63" font-size="32">21,798</text>
       <text class="muted small" x="16" y="85">Last 12 months</text>
       <line class="rule" x1="16" y1="121" x2="166" y2="121"/>
-      <polyline class="chart-line" points="16.0,120.6 29.6,118.6 43.3,120.8 56.9,119.5 70.5,111.9 84.2,106.9 97.8,104.1 111.5,107.5 125.1,95.0 138.7,98.9 152.4,97.2 166.0,105.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="chart-line" points="16.0,120.6 29.6,118.6 43.3,120.8 56.9,119.5 70.5,111.9 84.2,106.9 97.8,104.1 111.5,107.5 125.1,95.0 138.7,98.9 152.4,97.2 166.0,104.8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
     <g transform="translate(198 20)">
       <rect class="panel" width="182" height="138" rx="10"/>
       <text class="body" x="16" y="28">Pull Requests</text>
-      <text class="number" x="16" y="63" font-size="32">96</text>
+      <text class="number" x="16" y="63" font-size="32">97</text>
       <text class="muted small" x="16" y="85">API-visible authored</text>
       <line class="rule" x1="16" y1="121" x2="166" y2="121"/>
-      <polyline class="chart-line" points="16.0,121.0 29.6,121.0 43.3,121.0 56.9,121.0 70.5,121.0 84.2,117.5 97.8,121.0 111.5,118.4 125.1,101.9 138.7,95.0 152.4,105.4 166.0,104.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="chart-line" points="16.0,121.0 29.6,121.0 43.3,121.0 56.9,121.0 70.5,121.0 84.2,117.5 97.8,121.0 111.5,118.4 125.1,101.9 138.7,95.0 152.4,105.4 166.0,103.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
     <g transform="translate(396 20)">
@@ -541,7 +541,7 @@
     <g transform="translate(0 20)">
       <rect class="panel" width="182" height="82" rx="10"/>
       <text class="body" x="15" y="23">Commits</text>
-      <text class="number" x="15" y="50" font-size="24">204</text>
+      <text class="number" x="15" y="50" font-size="24">205</text>
       <text class="muted small" x="15" y="71">API-visible activity</text>
     </g>
 
@@ -562,7 +562,7 @@
     <g transform="translate(191 114)">
       <rect class="panel" width="182" height="82" rx="10"/>
       <text class="body" x="15" y="23">Avg Active Day</text>
-      <text class="number" x="15" y="50" font-size="24">87.6</text>
+      <text class="number" x="15" y="50" font-size="24">87.9</text>
       <text class="muted small" x="15" y="71">Contributions/day</text>
     </g>
 
@@ -583,7 +583,7 @@
     <g transform="translate(382 20)">
       <rect class="panel" width="394" height="270" rx="10"/>
       <text class="subtitle" x="18" y="31">Contribution Mix</text>
-      <text class="muted small" x="18" y="52">314 API-visible classified actions, last 12 months</text>
+      <text class="muted small" x="18" y="52">316 API-visible classified actions, last 12 months</text>
       <line class="rule" x1="99" y1="154" x2="295" y2="154"/>
       <line class="rule" x1="197" y1="112" x2="197" y2="196"/>
       <line class="chart-line" x1="197" y1="154" x2="133.3" y2="154" stroke-width="2.5" stroke-linecap="round"/>
@@ -605,7 +605,7 @@
 
     <g transform="translate(28 1379)">
       <text class="heading" x="0" y="0">Metrics &amp; Data Provenance</text>
-      <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated 2026-11-28 BRT</text>
+      <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated 2026-11-29 BRT</text>
       <rect class="panel" x="0" y="20" width="776" height="144" rx="10"/>
       <text class="muted small" x="18" y="47">Exact counts where available. Private details are anonymized and missing evidence is never shown as zero.</text>
       <line class="rule" x1="18" y1="62" x2="758" y2="62"/>
@@ -735,7 +735,7 @@
     <text class="number" x="758" y="52" font-size="16" text-anchor="end">90.4%</text>
     <text class="body" x="18" y="84">JavaScript</text>
     <rect class="track" x="208" y="74" width="450" height="7" rx="3.5"/>
-    <rect class="chart-mark" x="208" y="74" width="42.9" height="7" rx="3.5"/>
+    <rect class="chart-mark" x="208" y="74" width="42.8" height="7" rx="3.5"/>
     <text class="number" x="758" y="84" font-size="16" text-anchor="end">9.5%</text>
     <text class="body" x="18" y="116">CSS</text>
     <rect class="track" x="208" y="106" width="450" height="7" rx="3.5"/>
