@@ -15,21 +15,21 @@ I turn complex business problems into practical AI products and operating system
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-editorial.svg" alt="Fernando Parreiras profile dashboard with GitHub activity trends, contribution calendar, language breakdown, and project status. Exact activity counts follow in the table." width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-editorial.svg?v=46213795794" alt="Fernando Parreiras profile dashboard with GitHub activity trends, contribution calendar, language breakdown, and project status. Exact activity counts follow in the table." width="100%" />
 
 <!-- profile-metrics:start -->
 Updated **2026-11-28** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
-| Profile contributions | 21,613 |
-| Anonymized private contributions | 21,300 |
-| API-visible commits | 202 |
+| Profile contributions | 21,724 |
+| Anonymized private contributions | 21,410 |
+| API-visible commits | 203 |
 | API-visible authored pull requests | 95 |
 | API-visible authored issues | 13 |
 | API-visible formal PR reviews | 1 |
-| Active days | 247 |
-| Current / longest streak | 18 / 35 days |
+| Active days | 248 |
+| Current / longest streak | 19 / 35 days |
 | Public owner repositories / stars | 2 / 2 |
 | Followers | 16 |
 

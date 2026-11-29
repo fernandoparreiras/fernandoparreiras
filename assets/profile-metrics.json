@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T18:13:49.070Z",
+  "generatedAt": "2026-11-29T02:01:12.711Z",
   "generatedLocalDate": "2026-11-28",
   "displayTimeZone": "America/Sao_Paulo",
   "window": {
-    "from": "2025-11-28T18:13:49.070Z",
-    "to": "2026-11-28T18:13:49.070Z",
+    "from": "2025-11-29T02:01:12.711Z",
+    "to": "2026-11-29T02:01:12.711Z",
     "basis": "rolling-12-months-utc"
   },
   "scope": {
@@ -16,14 +16,14 @@
     "qualityEvidence": "Not published from private repositories; absence is not reported as zero"
   },
   "github": {
-    "contributions": 21613,
-    "privateContributions": 21300,
-    "commits": 202,
+    "contributions": 21724,
+    "privateContributions": 21410,
+    "commits": 203,
     "pullRequests": 95,
     "issues": 13,
     "pullRequestReviews": 1,
-    "activeDays": 247,
-    "currentStreak": 18,
+    "activeDays": 248,
+    "currentStreak": 19,
     "longestStreak": 35,
     "bestDay": {
       "date": "2026-07-11",
@@ -43,8 +43,8 @@
     {
       "name": "Forge Base Skills",
       "tagline": "Progressive team engineering practices",
-      "stage": "Distribution 0.2.0",
-      "evidence": "Seven skills + release provenance"
+      "stage": "Team distribution 0.3.0",
+      "evidence": "Eight skills + release provenance"
     },
     {
       "name": "Trustyu CRM",
@@ -68,7 +68,7 @@
       "name": "Trustyu Score",
       "tagline": "Human-led, AI-assisted assessment",
       "stage": "Professional-assisted",
-      "evidence": "Core 3.0 + assisted review candidate"
+      "evidence": "Core 3.0.0 + assisted composition 3.10.1"
     },
     {
       "name": "Trustyu Lens",
@@ -86,7 +86,7 @@
       "name": "NEEDYU V2",
       "tagline": "Meeting memory and tenant-safe AI",
       "stage": "Pre-launch development",
-      "evidence": "Implementation slices, no GA claim"
+      "evidence": "Public early access interest"
     },
     {
       "name": "Personal Knowledge Hub",
