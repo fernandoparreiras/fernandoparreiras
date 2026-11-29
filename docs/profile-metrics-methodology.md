@@ -6,7 +6,7 @@
 
 The dashboard is scheduled daily at 10:17 UTC (**07:17 America/Sao_Paulo**) and can also be refreshed on demand. GitHub may delay scheduled workflows. Each successful refresh updates:
 
-- `assets/profile-dashboard-editorial.svg`, the visual dashboard;
+- `assets/profile-dashboard-engineering.svg`, the visual dashboard;
 - `assets/profile-metrics.json`, the machine-readable snapshot;
 - the dashboard URL in `README.md`, with a cache key tied to the workflow run;
 - a plain-text Markdown metrics table in `README.md`, generated from the same snapshot for accessible reading.
@@ -23,7 +23,8 @@ The generator is public in [`scripts/generate-profile-dashboard.mjs`](../scripts
 | Contribution mix | Percentages of the API-visible classified actions only; the denominator excludes unclassified anonymized private activity. A PR review is a GitHub event, without a claim about who or what assisted its author. |
 | Active day and streaks | Derived only from days where GitHub reports at least one contribution. An incomplete current UTC day with zero activity is excluded from the current-streak calculation; the best day is the highest calendar count in the interval. |
 | Public repositories and stars | Current, non-fork repositories owned by this profile and the stars on those repositories. No historical repository trend is fabricated. |
-| Public repository languages | Byte proportions reported by GitHub for the public owner repositories. They do not describe the full private engineering stack. |
+| Public repository language mix | Byte proportions reported by GitHub for the public owner repositories, shown after the project panels. |
+| AI architecture and engineering | A curated view of languages and their documented roles in product engineering. See the [public architecture map](trustyu-ai-architecture.md) for product context. |
 | Followers | Current total returned by GitHub for the public profile. A follower count is a reach signal, not a technical-quality score. |
 | Product stages | Editorial, evidence-qualified labels maintained from the public architecture map. They are not inferred from commit volume or repository recency. |
 
