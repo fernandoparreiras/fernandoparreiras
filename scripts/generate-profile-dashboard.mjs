@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 
 const USERNAME = process.env.PROFILE_USERNAME || "fernandoparreiras";
 const TOKEN = process.env.PROFILE_STATS_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard-editorial.svg";
+const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard-engineering.svg";
 const METRICS_OUT = process.env.PROFILE_METRICS_OUT || "assets/profile-metrics.json";
 const README_PATH = process.env.PROFILE_README_PATH || "README.md";
 const UPDATE_README = process.env.PROFILE_UPDATE_README === "1";
@@ -82,6 +82,12 @@ const PROJECTS = [
 ];
 const FAITH_STATEMENT = "Jesus Christ at the center | CEO | POR.life";
 const FAITH_REFERENCES = "Job 8:7 | Colossians 3:23";
+const ENGINEERING_LANGUAGES = [
+  ["TypeScript", "APIs & product platforms"],
+  ["Python", "Agents, evaluation & speech"],
+  ["Go", "Durable workflow runtime"],
+  ["SQL", "Data, memory & retrieval"],
+];
 
 if (!TOKEN) {
   throw new Error("Missing GitHub token. Set PROFILE_STATS_TOKEN, GH_TOKEN, or GITHUB_TOKEN.");
@@ -433,12 +439,13 @@ function projectCard(project, index) {
 
 function languageRow(lang, index) {
   const y = 52 + index * 32;
-  const width = (lang.pct / 100) * 112;
+  const trackWidth = 450;
+  const width = (lang.pct / 100) * trackWidth;
   return `
     <text class="body" x="18" y="${y}">${escapeXml(lang.name)}</text>
-    <rect class="track" x="185" y="${y - 10}" width="112" height="7" rx="3.5"/>
-    <rect class="chart-mark" x="185" y="${y - 10}" width="${width.toFixed(1)}" height="7" rx="3.5"/>
-    <text class="number" x="362" y="${y}" font-size="16" text-anchor="end">${lang.pct.toFixed(1)}%</text>`;
+    <rect class="track" x="208" y="${y - 10}" width="${trackWidth}" height="7" rx="3.5"/>
+    <rect class="chart-mark" x="208" y="${y - 10}" width="${width.toFixed(1)}" height="7" rx="3.5"/>
+    <text class="number" x="758" y="${y}" font-size="16" text-anchor="end">${lang.pct.toFixed(1)}%</text>`;
 }
 
 const calendarLevels = {
@@ -568,7 +575,9 @@ const metricsDocument = {
 const previousMetrics = await readPreviousMetrics(METRICS_OUT);
 validateMetrics(metricsDocument, days.length, previousMetrics);
 const PROJECTS_SECTION_Y = 1589;
-const SVG_HEIGHT = PROJECTS_SECTION_Y + 38 + Math.ceil(projects.length / 2) * 125 + 16;
+const PUBLIC_LANGUAGES_Y = PROJECTS_SECTION_Y + Math.ceil(projects.length / 2) * 125 + 54;
+const PUBLIC_LANGUAGES_HEIGHT = 32 * Math.max(languages.length, 1) + 16;
+const SVG_HEIGHT = PUBLIC_LANGUAGES_Y + 20 + PUBLIC_LANGUAGES_HEIGHT + 28;
 const stats = [
   ["Total contributions (last year)", fmt(totalContributions)],
   ["Private contributions", privateContributions > 0 ? fmt(privateContributions) : "Token gated"],
@@ -578,51 +587,54 @@ const stats = [
 ];
 const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Fernando Parreiras — GitHub activity and AI architecture</title>
-  <desc id="desc">Exact GitHub activity counts, contribution calendar, language and activity charts, data provenance, and public stages for twelve products. The profile README includes a text snapshot of the statistics.</desc>
+  <desc id="desc">Selected AI architecture and engineering languages, GitHub activity counts and charts, contribution calendar, data provenance, and twelve product contexts. The public repository language chart at the end reports GitHub byte shares.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-    .bg { fill: #f8f7f3; }
-    .panel { fill: #fdfcf9; stroke: #dadbd3; }
-    .tint { fill: #eef2ec; stroke: #d4ded6; }
-    .rule { stroke: #cfd4cb; }
-    .heading, .subtitle, .number, .hero { fill: #202622; font-weight: 650; }
+    .bg { fill: #ffffff; }
+    .panel { fill: #f6f8fa; stroke: #d1d9e0; }
+    .tint { fill: #f6f8fa; stroke: #d1d9e0; }
+    .rule { stroke: #d1d9e0; }
+    .heading, .subtitle, .number, .hero { fill: #1f2328; font-weight: 650; }
     .heading { font-size: 25px; }
     .subtitle { font-size: 20px; }
     .number { font-variant-numeric: tabular-nums; }
     .hero { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -1.5px; }
-    .body { fill: #343e37; font-size: 16px; }
-    .muted { fill: #525d54; }
-    .accent { fill: #2e5b4d; font-weight: 650; }
+    .body { fill: #1f2328; font-size: 16px; }
+    .muted { fill: #59636e; }
+    .accent { fill: #0969da; font-weight: 650; }
+    .brand-accent { fill: #d8ff57; stroke: #59636e; stroke-width: 0.75; }
     .small { font-size: 14px; }
-    .track, .heat-0 { fill: #e7eae3; }
-    .chart-line { stroke: #37705f; }
-    .chart-mark { fill: #37705f; }
-    .heat-1 { fill: #c9ddd0; }
-    .heat-2 { fill: #90b7a3; }
-    .heat-3 { fill: #5c8e79; }
-    .heat-4 { fill: #2d6353; }
+    .track, .heat-0 { fill: #eaeef2; }
+    .chart-line { stroke: #0969da; }
+    .chart-mark { fill: #0969da; }
+    .heat-1 { fill: #aceebb; }
+    .heat-2 { fill: #4ac26b; }
+    .heat-3 { fill: #2da44e; }
+    .heat-4 { fill: #116329; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #1b201d; }
-      .panel { fill: #212823; stroke: #3e4940; }
-      .tint { fill: #27372e; stroke: #405449; }
-      .rule { stroke: #4b584e; }
-      .heading, .subtitle, .number, .hero { fill: #f1f0e9; }
-      .body { fill: #e1e8de; }
-      .muted { fill: #b5c2b7; }
-      .accent { fill: #b6d9c7; }
-      .track, .heat-0 { fill: #344138; }
-      .chart-line { stroke: #a5caba; }
-      .chart-mark { fill: #a5caba; }
-      .heat-1 { fill: #446657; }
-      .heat-2 { fill: #628673; }
-      .heat-3 { fill: #8eb19b; }
-      .heat-4 { fill: #bbd4be; }
+      .bg { fill: #0d1117; }
+      .panel { fill: #151b23; stroke: #30363d; }
+      .tint { fill: #151b23; stroke: #30363d; }
+      .rule { stroke: #30363d; }
+      .heading, .subtitle, .number, .hero { fill: #f0f6fc; }
+      .body { fill: #c9d1d9; }
+      .muted { fill: #9198a1; }
+      .accent { fill: #58a6ff; }
+      .brand-accent { stroke: none; }
+      .track, .heat-0 { fill: #212830; }
+      .chart-line { stroke: #58a6ff; }
+      .chart-mark { fill: #58a6ff; }
+      .heat-1 { fill: #0e4429; }
+      .heat-2 { fill: #006d32; }
+      .heat-3 { fill: #26a641; }
+      .heat-4 { fill: #39d353; }
     }
   </style>
   <rect class="bg" width="832" height="${SVG_HEIGHT}" rx="16"/>
 
   <g transform="translate(28 48)">
-    <text class="accent small" x="0" y="0" letter-spacing="1.4">FERNANDO PARREIRAS · FOUNDER · AI SYSTEMS ARCHITECT</text>
+    <rect class="brand-accent" x="0" y="-8" width="15" height="4" rx="2"/>
+    <text class="muted small" x="25" y="0" letter-spacing="1.2">FERNANDO PARREIRAS · FOUNDER · AI SYSTEMS ARCHITECT &amp; ENGINEER</text>
     <text class="hero" x="0" y="59" font-size="51">Building AI that serves people</text>
     <text class="body" x="0" y="91" style="font-size: 20px">Founder @ Trustyu.ai · Tech Human · needyu.ai · POR.life</text>
     <text class="muted" x="0" y="121" font-size="16">Agentic systems, durable memory and evidence-qualified engineering with human authority.</text>
@@ -653,9 +665,14 @@ const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIG
     <text class="number" x="362" y="${52 + index * 32}" text-anchor="end" font-size="18">${escapeXml(value)}</text>
     ${index < stats.length - 1 ? `<line class="rule" x1="18" y1="${63 + index * 32}" x2="364" y2="${63 + index * 32}"/>` : ""}`).join("")}
     <g transform="translate(394)">
-      <text class="heading" x="0" y="0">Public Repository Languages</text>
+      <text class="heading" x="0" y="0">AI Architecture &amp; Engineering</text>
       <rect class="panel" x="0" y="20" width="382" height="178" rx="10"/>
-      ${languages.length ? languages.map(languageRow).join("") : `<text class="muted small" x="18" y="52">No public language data</text>`}
+      ${ENGINEERING_LANGUAGES.map(([language, role], index) => `
+      <text class="body" x="18" y="${50 + index * 29}" font-weight="650">${escapeXml(language)}</text>
+      <text class="muted small" x="364" y="${50 + index * 29}" text-anchor="end">${escapeXml(role)}</text>
+      <line class="rule" x1="18" y1="${61 + index * 29}" x2="364" y2="${61 + index * 29}"/>`).join("")}
+      <text class="muted small" x="18" y="176">Selected languages across product engineering</text>
+      <circle class="brand-accent" cx="360" cy="171" r="3.5"/>
     </g>
   </g>
 
@@ -701,6 +718,13 @@ const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIG
     <g transform="translate(0 20)">
       ${projects.map(projectCard).join("")}
     </g>
+  </g>
+
+  <g transform="translate(28 ${PUBLIC_LANGUAGES_Y})">
+    <text class="heading" x="0" y="0">Public Repository Language Mix</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Public owner repos · GitHub byte share</text>
+    <rect class="panel" x="0" y="20" width="776" height="${PUBLIC_LANGUAGES_HEIGHT}" rx="10"/>
+    ${languages.length ? languages.map(languageRow).join("") : `<text class="muted small" x="18" y="52">No public language data</text>`}
   </g>
 </svg>`;
 

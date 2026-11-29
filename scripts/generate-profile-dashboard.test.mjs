@@ -8,7 +8,7 @@ import test from "node:test";
 
 const generator = fileURLToPath(new URL("./generate-profile-dashboard.mjs", import.meta.url));
 
-async function generate(t, counts, { previous, markers = true } = {}) {
+async function generate(t, counts, { previous, markers = true, repositories = [] } = {}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "profile-dashboard-test-"));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   const readme = `<img src="https://raw.githubusercontent.com/example/example/main/assets/profile-dashboard.svg" />\n${markers ? "<!-- profile-metrics:start -->old<!-- profile-metrics:end -->" : ""}\n`;
@@ -21,7 +21,7 @@ async function generate(t, counts, { previous, markers = true } = {}) {
     date: `2026-11-${13 + index}`,
     contributionCount,
     weekday: (5 + index) % 7,
-      contributionLevel: contributionCount ? "FIRST_QUARTILE" : "NONE",
+    contributionLevel: contributionCount ? "FIRST_QUARTILE" : "NONE",
   }));
   const total = counts.reduce((sum, count) => sum + count, 0);
   const wrapper = `
@@ -34,7 +34,6 @@ async function generate(t, counts, { previous, markers = true } = {}) {
     globalThis.fetch = async (url, options) => {
       assert.equal(url, "https://api.github.com/graphql");
       calls += 1;
-      const { query } = JSON.parse(options.body);
       const collection = {
         totalCommitContributions: 0,
         totalIssueContributions: 0,
@@ -46,7 +45,7 @@ async function generate(t, counts, { previous, markers = true } = {}) {
       return { ok: true, json: async () => ({ data: { user: {
         name: "Example", login: "example", followers: { totalCount: 3 },
         contributionsCollection: collection,
-        repositories: { totalCount: 0, nodes: [] },
+        repositories: { totalCount: ${repositories.length}, nodes: ${JSON.stringify(repositories)} },
       } } }) };
     };
     await import(${JSON.stringify(generator)});
@@ -66,7 +65,7 @@ async function generate(t, counts, { previous, markers = true } = {}) {
   return {
     metrics: JSON.parse(await fs.readFile(path.join(directory, "assets/profile-metrics.json"), "utf8")),
     readme: await fs.readFile(path.join(directory, "README.md"), "utf8"),
-    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard-editorial.svg"), "utf8"),
+    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard-engineering.svg"), "utf8"),
   };
 }
 
@@ -83,8 +82,28 @@ test("an interrupted streak stays zero and unclassified private activity is not 
   assert.match(readme, /Profile contributions \| 4/);
   assert.match(readme, /API-visible authored pull requests \| 0/);
   assert.match(readme, /Updated \*\*2026-11-16\*\*/);
-  assert.match(readme, /profile-dashboard-editorial\.svg\?v=synthetic-run/);
+  assert.match(readme, /profile-dashboard-engineering\.svg\?v=synthetic-run/);
   assert.equal((readme.match(/<!-- profile-metrics:start -->/g) || []).length, 1);
+});
+
+test("an HTML-heavy public sample stays separate from the product engineering stack", async (t) => {
+  const repositories = [{
+    stargazerCount: 1,
+    languages: {
+      edges: [
+        { size: 90, node: { name: "HTML" } },
+        { size: 10, node: { name: "JavaScript" } },
+      ],
+    },
+  }];
+  const { svg } = await generate(t, [2, 2, 0, 0], { repositories });
+  const engineeringStart = svg.indexOf("AI Architecture &amp; Engineering");
+  const publicStart = svg.indexOf("Public Repository Language Mix");
+  assert.ok(engineeringStart >= 0 && publicStart > engineeringStart);
+  const engineeringSection = svg.slice(engineeringStart, svg.indexOf("Contributions (last year)", engineeringStart));
+  assert.match(engineeringSection, />TypeScript<.*>Python<.*>Go<.*>SQL</s);
+  assert.doesNotMatch(engineeringSection, /HTML|90\.0%/);
+  assert.match(svg.slice(publicStart), />HTML<.*>90\.0%</s);
 });
 
 test("an incomplete empty current UTC day preserves the streak ending yesterday", async (t) => {

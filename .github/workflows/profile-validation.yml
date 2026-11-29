@@ -5,7 +5,7 @@ on:
     paths:
       - "scripts/generate-profile-dashboard*"
       - "assets/profile-metrics.json"
-      - "assets/profile-dashboard-editorial.svg"
+      - "assets/profile-dashboard-engineering.svg"
       - ".github/workflows/profile-*.yml"
       - "README.md"
 

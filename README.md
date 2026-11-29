@@ -1,6 +1,6 @@
 # Fernando Parreiras
 
-**Founder · AI systems architect · Builder of human-centered technology**
+**Founder · AI systems architect & engineer · Builder of human-centered technology**
 
 I turn complex business problems into practical AI products and operating systems. My work combines product strategy, software architecture, agentic systems, durable context, governance, and hands-on delivery across [Trustyu.ai](https://trustyu.ai), [Trustyu Forge](https://forge.trustyu.ai), [Tech Human](https://techhuman.com.br), [needyu.ai](https://needyu.ai), and [POR.life](https://por.life).
 
@@ -15,7 +15,7 @@ I turn complex business problems into practical AI products and operating system
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-editorial.svg?v=46213795794" alt="Fernando Parreiras profile dashboard with GitHub activity trends, contribution calendar, language breakdown, and project status. Exact activity counts follow in the table." width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-engineering.svg" alt="Fernando Parreiras dashboard with the AI engineering stack, activity trends, contribution calendar, project status, and a separate chart for the public repository language mix. Exact activity counts follow in the table." width="100%" />
 
 <!-- profile-metrics:start -->
 Updated **2026-11-28** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
@@ -338,6 +338,8 @@ I use AI agents as a bounded execution layer:
 - **Faith and purpose:** products and businesses aligned under [POR.life](https://por.life), with Jesus at the center
 
 ## Public Repositories
+
+The language chart at the end of the dashboard measures GitHub's byte counts for these public repositories. The AI engineering panel highlights selected languages and their roles across product work.
 
 | Repository | Purpose |
 | --- | --- |
