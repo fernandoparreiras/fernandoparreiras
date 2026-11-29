@@ -1,9 +1,8 @@
-<div align="center">
+# Fernando Parreiras
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard.svg?v=46174694410" alt="Fernando Parreiras — exact GitHub activity counts, data provenance, human-centered AI, engineering evidence, and public knowledge" width="100%" />
+**Founder · AI systems architect · Builder of human-centered technology**
 
-<br />
-<br />
+I turn complex business problems into practical AI products and operating systems. My work combines product strategy, software architecture, agentic systems, durable context, governance, and hands-on delivery across [Trustyu.ai](https://trustyu.ai), [Trustyu Forge](https://forge.trustyu.ai), [Tech Human](https://techhuman.com.br), [needyu.ai](https://needyu.ai), and [POR.life](https://por.life).
 
 [![Website](https://img.shields.io/badge/Website-fernandoparreiras.com.br-111827?style=for-the-badge&logo=google-chrome&logoColor=white)](https://fernandoparreiras.com.br)
 [![Trustyu.ai](https://img.shields.io/badge/Trustyu.ai-AI_Native_Solutions-111827?style=for-the-badge&logo=openai&logoColor=white)](https://trustyu.ai)
@@ -12,31 +11,25 @@
 [![Tech Human](https://img.shields.io/badge/Tech_Human-Humanized_Technology-111827?style=for-the-badge&logo=google-chrome&logoColor=white)](https://techhuman.com.br)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-fernandoparreiras-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fernandoparreiras)
 
-</div>
-
----
-
-# Fernando Parreiras
-
-**Founder · AI systems architect · Builder of human-centered technology**
-
-I turn complex business problems into practical AI products and operating systems. My work combines product strategy, software architecture, agentic systems, durable context, governance, and hands-on delivery across [Trustyu.ai](https://trustyu.ai), [Trustyu Forge](https://forge.trustyu.ai), [Tech Human](https://techhuman.com.br), [needyu.ai](https://needyu.ai), and [POR.life](https://por.life).
+[Activity](#github-activity) · [Current work](#current-work) · [Technology stack](#platform-stack) · [AI architecture](#ai-architecture) · [Public repositories](#public-repositories)
 
 ## GitHub activity
 
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-editorial.svg?v=46213795794" alt="Fernando Parreiras profile dashboard with GitHub activity trends, contribution calendar, language breakdown, and project status. Exact activity counts follow in the table." width="100%" />
+
 <!-- profile-metrics:start -->
-Updated **2026-11-28** · [exact UTC window and JSON](assets/profile-metrics.json) · daily refresh at **07:17 America/Sao_Paulo**.
+Updated **2026-11-28** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
-| Profile contributions | 21,613 |
-| Anonymized private contributions | 21,300 |
-| API-visible commits | 202 |
+| Profile contributions | 21,724 |
+| Anonymized private contributions | 21,410 |
+| API-visible commits | 203 |
 | API-visible authored pull requests | 95 |
 | API-visible authored issues | 13 |
 | API-visible formal PR reviews | 1 |
-| Active days | 247 |
-| Current / longest streak | 18 / 35 days |
+| Active days | 248 |
+| Current / longest streak | 19 / 35 days |
 | Public owner repositories / stars | 2 / 2 |
 | Followers | 16 |
 
@@ -74,16 +67,16 @@ Most product engineering lives in organization and private repositories. This pr
 
 Implementation, verification, merge, deployment, public behavior, operation, and outcomes are separate gates.
 
-## Now — 16 November 2026
+## Current Work
 
-- **Trustyu Forge:** the current framework is **3.3 Alpha**. Progressive team adoption and verifiable synchronization are the focus of the **3.4 proposal**, which has its own approval and qualification gates. The three-layer canonical/distribution/client-delivery model also remains proposed.
-- **Forge Base:** distribution **0.2.0** provides seven engineering skills, with canonical derivation, reproducible builds, versioned provenance, team feedback, and synchronization checks. Framework, runtime, template, plugin, installation, and actual use have independent versions and evidence.
-- **Trustyu AI Works:** creation, evolution, modernization, and composition of AI Native solutions; 12 modeled resource kinds and qualified compiled paths for Agent, Function, Workflow, Widget, and Surface. Current work includes durable assistant coordination, authoring consistency, browser-assisted investigation, and explicit solution-acceptance contracts.
-- **Trustyu Score:** approved deterministic **Core 3.0.0** and editorial standard **4.1.0** remain authoritative. A **3.0.1 assisted-review candidate** adds coverage obligations, evidence grounding, revision integrity, decision records, receipts, and replay. Runtime activation and candidate promotion retain their own gates.
-- **NEEDYU V2:** pre-launch meeting memory with web, API, worker, a Chrome companion, and local ASR. Engineering covers consented capture, transcription/diarization, temporal memory, post-call handling, sharing, tenant-safe assistance, and recoverable background work. V1 repositories preserve historical code separately.
+Status reviewed on **28 November 2026** against current product documentation and public surfaces.
+
+- **Trustyu Forge** is **3.3 Alpha**. The **3.4 proposal** covers progressive team adoption, verifiable synchronization, and a pilot for resumable handoffs between people and agents. The canonical framework, versioned distribution, and client delivery boundary remains proposed.
+- **Forge Base 0.3.0** provides eight engineering skills to the team, including UI verification with video evidence. Canonical derivation, reproducible builds, provenance, and synchronization checks support the distribution. Framework, runtime, template, plugin, installation, and use have independent versions and evidence.
+- **Trustyu AI Works** models 12 resource kinds with qualified compiled paths for Agent, Function, Workflow, Widget, and Surface. It supports work on creation, evolution, modernization, and composition of AI Native solutions. Current work covers durable assistant coordination, authoring consistency, browser-assisted investigation, solution acceptance, recovery of interrupted migrations, and reuse of verified publication evidence.
+- **Trustyu Score** delivers human-led, AI-assisted assessments across Technical, Product, and Market. Assisted composition **3.10.1** improves static review and traceable coverage of larger source inventories. Deterministic **Core 3.0.0** remains the calculation authority. Report profiles and service versions are maintained independently.
+- **NEEDYU V2** is in prelaunch development, and the [public site](https://needyu.ai) accepts early access interest. It spans web, API, worker, Chrome companion, and local ASR. Engineering covers consented capture, transcription and diarization, temporal memory, post-call handling, sharing, tenant-safe assistance, recoverable background work, calendar time zones, context traceability, and integration recovery. V1 repositories preserve historical code separately.
 - **Public knowledge:** the personal hub connects articles, RSS, Docks presentations, advisory, talks, and consent-based follow-up; Tech Human and POR.life provide the broader leadership, learning, and purpose contexts.
-
-This status cut is dated **2026-11-16**, following a targeted review of current default-branch documentation and recent engineering handoffs. It publishes a redacted capability map; customer material, credentials, private topology, and unverified outcomes remain outside this profile.
 
 My role combines founding direction, product conception, frontend/UX, architecture-to-business decisions, and delivery review. AI Works engineering and architecture are led by Samuel Cardoso; Forge Base maintenance and team adoption are led by Diego. Contributions are collaborative, and AI-assisted work retains its provenance.
 
@@ -206,7 +199,7 @@ Additional technologies verified in the AI Works dependency manifests, runtime d
 | Capability | What it does | Public status cut |
 | --- | --- | --- |
 | **Trustyu Lens** | Clarifies the problem, buyer, alternatives, evidence, hypotheses, and next validation through a versioned `SolutionBrief` | **Professional-assisted**; methodology/skill, not a SaaS claim |
-| **Trustyu Score** | Assesses existing and AI-built systems across Technical, Product, and Market tracks | **Professional-assisted**; deterministic Core 3.0.0 + report standard 4.1.0 + human review |
+| **Trustyu Score** | Assesses existing and AI-built systems across Technical, Product, and Market tracks | **Professional-assisted** with deterministic Core 3.0.0, assisted composition 3.10.1, and human review |
 | [**Trustyu Forge**](https://forge.trustyu.ai) | Governs AI-assisted engineering from intent and architecture through evidence and human verdict | **FORGE 3.3 Alpha**; adoption and `Operating` are qualified separately |
 | **Trustyu AI Works** | Models 12 resource kinds and provides qualified build/publication paths for Agent, Function, Workflow, Widget, and Surface | **Development**; generic Git Code Ops, operational-pilot completion, public scale, self-service, and GA are not claimed |
 | **Hub Agents** | Multi-tenant runtime for product agents and vertical workflows | **Capability-specific**; active slices do not prove every planned integration |
@@ -236,7 +229,7 @@ SPEC → EXPLORE → PLAN → RED → IMPLEMENT → GREEN → SELF-VERIFY → PR
 
 FORGE 3.2 adds Brownfield & Consolidation for systems that must be preserved, integrated, redesigned, or retired. FORGE 3.3 adds verifiable governance and delivery integrity. The current integrated program is Alpha; each mechanism carries its own implementation, verification, and operating evidence. A proposed three-layer boundary — canonical framework, versioned distribution, and client-scoped delivery — remains explicitly proposed until its final architectural approval.
 
-The team distribution, **Forge Base 0.2.0**, packages seven practices: context routing, specifications, planning in slices, testing with proof, commits/PRs, responding to reviews, and recording decisions. Changes flow from canonical sources through review, validation, release, installation, and a verified project task. Local project rules and authorized context remain part of the work. **FORGE 3.4 is a proposal for progressive adoption and verifiable synchronization.**
+The team distribution, **Forge Base 0.3.0**, packages eight practices. They cover context routing, specifications, planning in slices, testing with proof, commits and PRs, responding to reviews, recording decisions, and UI verification with video evidence. Changes flow from canonical sources through review, validation, release, installation, and a verified project task. Local project rules and authorized context remain part of the work. **FORGE 3.4 is a proposal for progressive adoption, verifiable synchronization, and resumable handoffs.**
 
 ## AI Architecture
 
@@ -293,10 +286,10 @@ Trustyu Score is currently **human-led and AI-assisted**, not an autonomous audi
 - safety caps and applicable-coverage requirements;
 - three report tracks: Technical, Product, and Market;
 - typed evidence, risks, impact, priorities, limitations, and remediation roadmaps;
-- an approved 4.1.0 editorial/layout standard for new manual HTML/PDF emissions across all three report perspectives;
+- a versioned editorial standard for manual HTML/PDF reports across all three report perspectives, with 4.1.0 as a prior approved baseline;
 - a fixture-only navigable BETA journey used to review the engagement flow without claiming a production portal, real authorization, billing, tenant isolation, or client execution.
 
-The integrated assisted-review candidate adds a question-based coverage plan, evidence grounding, revision/dependency checks, explicit dispositions, and Core receipt/replay. It makes missing or inconsistent records detectable in the exercised contracts. Semantic sufficiency, calibration, candidate promotion, and AI Works integration require their own reviews. Each new report edition carries a shared HTML/PDF identity and a recorded reading-completion time.
+An earlier 3.0.1 assisted-review candidate introduced question-based coverage plans, evidence grounding, revision and dependency checks, explicit dispositions, and Core receipts and replay. Those contracts make missing or inconsistent declared evidence detectable in exercised cases. The current assisted composition **3.10.1** extends static review and traceable coverage on larger inventories. Semantic sufficiency, calibration, candidate promotion, and AI Works integration require their own reviews. Each new report edition carries a shared HTML/PDF identity and a recorded reading-completion time.
 
 The target source-bound runtime, specialized product agents, Evidence Plane, and client portal remain review-gated. No claim of scientific validation, certification, autonomous availability, or FORGE attestation is made here.
 
@@ -332,10 +325,10 @@ I use AI agents as a bounded execution layer:
 ## Active Building Themes
 
 - **Trustyu Forge:** engineering harness, Brownfield/Consolidation, verifiable governance, delivery integrity, evidence, human verdicts, and progressive team adoption
-- **Forge Base:** seven versioned practices, canonical derivation, reproducible distribution, project context, and a team contribution loop
+- **Forge Base:** eight versioned practices, UI verification with video evidence, canonical derivation, reproducible distribution, project context, and a team contribution loop
 - **Trustyu AI Works:** 12 modeled resource kinds, with qualified compiled-artifact paths for Agent, Function, Workflow, Widget, and Surface; assistant, memory, evaluation, preview, and migration work remains evidence-bounded
 - **Hub Agents:** tenant-safe product agents, vertical isolation, multi-provider routing, RAG, async workers, channels, and observability
-- **Trustyu Score:** deterministic Core 3.0.0, report standard 4.1.0, an assisted-review candidate for coverage/grounding/revisions, receipts/replay, and human-reviewed delivery
+- **Trustyu Score:** deterministic Core 3.0.0, assisted composition 3.10.1, versioned report profiles, traceable coverage and grounding, revision checks, receipts and replay, and human-reviewed delivery
 - **Trustyu Lens:** problem and solution diagnosis through evidence, alternatives, hypotheses, and the next useful validation
 - **Process Intelligence:** POC for converting organizational knowledge into BPMN and process specifications
 - **Trustyu CRM:** AI-assisted vertical workflows, onboarding, messaging, and operational automation under product-specific evidence

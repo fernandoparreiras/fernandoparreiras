@@ -1,6 +1,6 @@
 # Trustyu AI architecture — public technical map
 
-> Evidence cut: 2026-11-16. This document is a public, deliberately redacted map of the architecture explored and implemented across Trustyu. The current cut reconciles default-branch product documentation and recent engineering handoffs; it is a targeted documentation review, not a full code or production audit. It describes capabilities and boundaries without publishing credentials, customer data, private topology, commercial commitments, or unverified outcomes.
+> Status reviewed on 2026-11-28 against current default-branch product documentation and public surfaces. This public map summarizes architecture explored and implemented across Trustyu. Each capability carries its own scope and evidence.
 
 ## How to read the status
 
@@ -20,9 +20,9 @@ These states are intentionally independent. A merged implementation is not autom
 | Capability | Role | Evidence-qualified state |
 | --- | --- | --- |
 | **Trustyu Lens** | Investigates the problem, buyer, alternatives, evidence, hypotheses, and next validation through a versioned `SolutionBrief`. | **Professional-assisted.** Methodology and skills; not a SaaS portal. |
-| **Trustyu Score** | Evaluates existing and AI-built systems across technology, product, and market/business evidence. | **Professional-assisted.** Deterministic Core 3.0.0, report standard 4.1.0, and human review; autonomous runtime and portal remain gated. |
+| **Trustyu Score** | Evaluates existing and AI-built systems across technology, product, and market/business evidence. | **Professional-assisted.** Deterministic Core 3.0.0, assisted composition 3.10.1, and human review. |
 | **Trustyu Forge** | Human-directed engineering harness for intent, architecture, agent execution, verification, evidence, and release decisions. | **FORGE 3.3 Alpha.** Mechanisms exist at different maturity levels; external adoption and `Operating` are qualified separately. |
-| **Forge Base** | Seven engineering skills distributed from canonical sources with build and release provenance. | **Distribution 0.2.0.** Installation, project use, and framework maturity have separate evidence. |
+| **Forge Base** | Eight engineering skills, including UI verification with video evidence, distributed from canonical sources with build and release provenance. | **Team distribution 0.3.0.** Installation, project use, and framework maturity have separate evidence. |
 | **Trustyu AI Works** | Models 12 resource kinds and provides qualified build/publication paths for Agent, Function, Workflow, Widget, and Surface. | **Development.** Generic Git Code Ops, operational-pilot completion, public scale, self-service, and GA are not claimed. |
 | **Hub Agents** | Multi-tenant product-agent runtime for vertical, channel-aware workflows. | **Capability-specific.** Operating slices exist; this does not prove every planned agent or product integration. |
 | **Process Intelligence** | Explores transcript/document-to-process mapping, BPMN, and technical process specifications. | **POC.** Foundational documentation and a first validation flow; product stack and commercial operation are not inferred. |
@@ -58,11 +58,11 @@ A three-layer governance boundary — canonical framework, versioned distributio
 
 ### Progressive team adoption and Forge Base
 
-The current distributed plugin is **Forge Base 0.2.0**, with seven skills covering context routing, specifications, planning in slices, test proof, commits/PRs, review responses, and decisions. The derivation map links each practice to canonical standards. Reproducible builds, artifact digests, source provenance, and synchronization checks support the release chain.
+The current team distribution is **Forge Base 0.3.0**, with eight skills covering context routing, specifications, planning in slices, test proof, commits and PRs, review responses, decisions, and UI verification with video evidence. The derivation map links each practice to canonical standards. Reproducible builds, artifact digests, source provenance, and synchronization checks support the release chain.
 
 The adoption paths differ by project: client projects retain their local stack, commands, data restrictions, and acceptance criteria; Foundation products consume the applicable seed, runtime, and specialized squad practices. A compact skill routes to authorized context as needed. Framework, runtime, template, plugin, installed agent, and project behavior remain separate version and verification subjects.
 
-The team contribution loop is **case → triage → canonical PR → validation → release → installation → verified task**. **FORGE 3.4 remains a proposal**, focused on progressive adoption and verifiable synchronization; it has not replaced the current 3.3 version or acquired release maturity through documentation alone.
+The team contribution loop is **case → triage → canonical PR → validation → release → installation → verified task**. **FORGE 3.4 remains a proposal** for progressive adoption, verifiable synchronization, and a pilot for resumable handoffs between people and agents.
 
 ## Trustyu AI Works
 
@@ -86,6 +86,8 @@ Its current technology map includes **Temporal.io, Zigflow, Serverless Workflow,
 Durable execution is not only queueing. Long-running work records exact artifact identity, policy snapshots, approvals, idempotency keys, tool journals, and effect receipts. If an external effect becomes uncertain, execution stops for reconciliation instead of guessing that it succeeded or retrying blindly.
 
 The reviewed build/publication model covers five compiled resource kinds: Agent, Function, Workflow, Widget, and Surface. Other modeled kinds retain their own contracts. Current product work includes creation, evolution, modernization, composition, durable assistant coordination, authoring consistency, and browser-assisted investigation. The assistant's code/browser tools do not establish specialized binary reverse-engineering capabilities or arbitrary repository mutation. Generic Git Code Ops and completion of the FORGE operational pilot are not asserted by this cut. Workflow definitions and their enabled state must be checked separately before claiming CI execution or deployment.
+
+Recent development also covers recovery of interrupted migration workflows and reuse of verified publication evidence.
 
 ## Product agents and agentic workflows
 
@@ -128,7 +130,7 @@ This work appears in AI Works platform memory and in separate NEEDYU context/mem
 
 ### NEEDYU context infrastructure
 
-NEEDYU V2 remains in pre-launch development, with five application contexts: Next.js web, Fastify API, background worker, Chrome Manifest V3 companion, and a Python/FastAPI ASR service using sherpa-onnx for local transcription and diarization. PostgreSQL holds authoritative records, jobs/outbox, and audit/usage/cost records; Redis Streams carries notifications. Temporal meeting memory, consented capture, transcription metadata, post-call handling, sharing, recovery, and tenant-safe assistant context have capability-specific evidence.
+NEEDYU V2 remains in prelaunch development. The [public site](https://needyu.ai) accepts early access interest. The five application contexts span Next.js web, Fastify API, a background worker, a Chrome Manifest V3 companion, and a Python/FastAPI ASR service using sherpa-onnx for local transcription and diarization. PostgreSQL holds authoritative records, jobs/outbox, and audit/usage/cost records. Redis Streams carries notifications. Temporal meeting memory, consented capture, transcription metadata, post-call handling, sharing, recovery, and tenant-safe assistant context have capability-specific evidence. Recent engineering has addressed calendar time zones, context traceability, and integration recovery.
 
 The V2 companion belongs to the new platform. Historical V1 extension, API, avatar, and backoffice repositories preserve their own code and shutdown context; repository existence does not establish an active V1 service. V2 implementation and local verification do not establish public release, a second tenant, external identity qualification, or GA.
 
@@ -155,16 +157,16 @@ Trustyu Score is currently a professional, human-led and AI-assisted assessment 
 - three separate report tracks: Technical, Product, and Market;
 - typed evidence, findings, risks, impact, priorities, limitations, and remediation roadmaps;
 - source data, intake, evidence, PII, and customer reports kept outside Git repositories;
-- an approved 4.1.0 editorial/layout standard for new manual Technical, Product, and Market HTML/PDF emissions;
+- versioned editorial standards for manual Technical, Product, and Market HTML/PDF reports, with 4.1.0 as a prior approved baseline;
 - a fixture-only navigable BETA journey for reviewing the engagement flow without implying production authorization, billing, storage, tenant isolation, or client execution.
 
 The target architecture includes source-bound execution, specialized product agents, an Evidence Plane, review gates, and a tenant-scoped portal. Those target components are not described as current autonomous availability, scientific validation, certification, or attestation.
 
-### Assisted-review candidate
+### Assisted composition
 
-An integrated **3.0.1 assisted-review candidate** surrounds the approved Core with coverage obligations, collection/reading records, grounded observations, revision dependencies, explicit dispositions, calculation receipts, and replay. The contracts can detect missing or inconsistent declared evidence in exercised cases. Inventory, reading, transport to judgment, and semantic sufficiency remain distinct requirements.
+An earlier **3.0.1 assisted-review candidate** introduced coverage obligations, collection and reading records, grounded observations, revision dependencies, explicit dispositions, calculation receipts, and replay around the approved Core. The contracts can detect missing or inconsistent declared evidence in exercised cases. Current assisted composition **3.10.1** strengthens static review and traceable coverage on larger source inventories. Inventory, reading, transport to judgment, and semantic sufficiency remain distinct requirements.
 
-The approved mathematical authority remains **Core 3.0.0**. The assisted candidate, methodological acceptance, empirical calibration, report issuance, production runtime, and AI Works integration retain independent gates. New report editions record an edition identity and reading-completion time shared by their HTML/PDF pair. Client sources, judgments, findings, scores, and reports remain private.
+The calculation authority remains **Core 3.0.0**. Composition and report profiles have independent versions. Methodological acceptance, empirical calibration, report issuance, production runtime, and AI Works integration retain independent gates. New report editions record an edition identity and reading-completion time shared by their HTML/PDF pair. Client sources, judgments, findings, scores, and reports remain private.
 
 ## Stack map
 
