@@ -1,11 +1,13 @@
 import fs from "node:fs/promises";
+import { readWorkActivity } from "./profile-work-activity.mjs";
 
 const USERNAME = process.env.PROFILE_USERNAME || "fernandoparreiras";
 const TOKEN = process.env.PROFILE_STATS_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard-engineering.svg";
+const OUT = process.env.PROFILE_DASHBOARD_OUT || "assets/profile-dashboard-work.svg";
 const METRICS_OUT = process.env.PROFILE_METRICS_OUT || "assets/profile-metrics.json";
 const README_PATH = process.env.PROFILE_README_PATH || "README.md";
 const UPDATE_README = process.env.PROFILE_UPDATE_README === "1";
+const WORK_ACTIVITY_PATH = "assets/profile-work-activity.json";
 const PROJECTS = [
   {
     name: "Trustyu FORGE",
@@ -365,43 +367,74 @@ function pulseCard({ x, y, title, value, detail }) {
     </g>`;
 }
 
+function repositoryWorkCard({ y, activity }) {
+  const { collectedAt, window, totals } = activity;
+  const dates = `${window.from.slice(0, 10)} to ${window.to.slice(0, 10)} UTC`;
+  const eventCount = (count, name) => `${fmt(count)} ${name} event${count === 1 ? "" : "s"}`;
+  const cards = [
+    ["PRs Reviewed", totals.reviewedPullRequests, eventCount(totals.reviewEvents, "review")],
+    ["PRs Approved", totals.approvedPullRequests, eventCount(totals.approvalEvents, "approval")],
+    ["PRs Authored", totals.authoredPullRequests, "Opened within the window"],
+    ["Issues Authored", totals.authoredIssues, "Opened within the window"],
+    ["Open Issues Assigned", totals.assignedOpenIssues, "Open at collection"],
+    ["Open PRs Assigned", totals.assignedOpenPullRequests, "Open at collection"],
+  ];
+  return `
+    <g transform="translate(28 ${y})">
+      <text class="heading" x="0" y="0">Repository Work</text>
+      <text class="muted small" x="776" y="0" text-anchor="end">NEEDYU · Tech Human · Personal repositories</text>
+      <rect class="panel" x="0" y="20" width="776" height="232" rx="10"/>
+      <text class="muted small" x="18" y="47">Authorship and reviews · ${escapeXml(dates)}</text>
+      <text class="muted small" x="758" y="47" text-anchor="end">Collected ${escapeXml(collectedAt.slice(0, 10))} UTC</text>
+      <line class="rule" x1="18" y1="62" x2="758" y2="62"/>
+      <line class="rule" x1="18" y1="156" x2="758" y2="156"/>
+      ${cards.map(([label, count, detail], index) => `
+      <g transform="translate(${18 + (index % 3) * 253} ${index < 3 ? 86 : 180})">
+        <text class="body" x="0" y="0">${escapeXml(label)}</text>
+        <text class="accent number" x="0" y="33" font-size="30">${fmt(count)}</text>
+        <text class="muted small" x="0" y="55">${escapeXml(detail)}</text>
+      </g>`).join("")}
+    </g>`;
+}
+
 function contributionMixCard({ x, y, mix, total }) {
   const centerX = 197;
   const centerY = 154;
   const horizontalExtent = 98;
   const verticalExtent = 42;
   const marks = [
-    { percent: mix.commits.percent, dx: -horizontalExtent, dy: 0 },
-    { percent: mix.issues.percent, dx: horizontalExtent, dy: 0 },
-    { percent: mix.reviews.percent, dx: 0, dy: -verticalExtent },
-    { percent: mix.pullRequests.percent, dx: 0, dy: verticalExtent },
+    { count: mix.commits.total, dx: -horizontalExtent, dy: 0 },
+    { count: mix.issues.total, dx: horizontalExtent, dy: 0 },
+    { count: mix.reviews.total, dx: 0, dy: -verticalExtent },
+    { count: mix.pullRequests.total, dx: 0, dy: verticalExtent },
   ];
+  const percentage = ({ total: count, percent }) => count > 0 && count * 100 < total ? "&lt;1%" : `${percent}%`;
   return `
     <g transform="translate(${x} ${y})">
       <rect class="panel" width="394" height="270" rx="10"/>
-      <text class="subtitle" x="18" y="31">Contribution Mix</text>
+      <text class="subtitle" x="18" y="31">Calendar Contribution Mix</text>
       <text class="muted small" x="18" y="52">${fmt(total)} API-visible classified actions, last 12 months</text>
       <line class="rule" x1="${centerX - horizontalExtent}" y1="${centerY}" x2="${centerX + horizontalExtent}" y2="${centerY}"/>
       <line class="rule" x1="${centerX}" y1="${centerY - verticalExtent}" x2="${centerX}" y2="${centerY + verticalExtent}"/>
-      ${marks.filter(({ percent }) => percent > 0).map(({ percent, dx, dy }) => {
-        const endX = centerX + dx * percent / 100;
-        const endY = centerY + dy * percent / 100;
+      ${marks.filter(({ count }) => count > 0).map(({ count, dx, dy }) => {
+        const endX = centerX + dx * count / total;
+        const endY = centerY + dy * count / total;
         return `<line class="chart-line" x1="${centerX}" y1="${centerY}" x2="${endX}" y2="${endY}" stroke-width="2.5" stroke-linecap="round"/>
       <circle class="chart-mark" cx="${endX}" cy="${endY}" r="3"/>`;
       }).join("")}
       <circle class="chart-mark" cx="${centerX}" cy="${centerY}" r="3"/>
-      <text class="number" x="24" y="142" font-size="17">${mix.commits.percent}%</text>
+      <text class="number" x="24" y="142" font-size="17">${percentage(mix.commits)}</text>
       <text class="muted small" x="24" y="169">Commits</text>
-      <text class="number" x="370" y="142" font-size="17" text-anchor="end">${mix.issues.percent}%</text>
+      <text class="number" x="370" y="142" font-size="17" text-anchor="end">${percentage(mix.issues)}</text>
       <text class="muted small" x="370" y="169" text-anchor="end">Issues</text>
-      <text class="muted small" x="${centerX}" y="83" text-anchor="middle">PR reviews · GitHub-counted</text>
-      <text class="number" x="${centerX}" y="110" font-size="17" text-anchor="middle">${mix.reviews.percent}%</text>
-      <text class="number" x="${centerX}" y="240" font-size="17" text-anchor="middle">${mix.pullRequests.percent}%</text>
+      <text class="muted small" x="${centerX}" y="83" text-anchor="middle">Calendar PR reviews</text>
+      <text class="number" x="${centerX}" y="110" font-size="17" text-anchor="middle">${percentage(mix.reviews)}</text>
+      <text class="number" x="${centerX}" y="240" font-size="17" text-anchor="middle">${percentage(mix.pullRequests)}</text>
       <text class="muted small" x="${centerX}" y="259" text-anchor="middle">Pull requests</text>
     </g>`;
 }
 
-function provenanceCard({ updated }) {
+function provenanceCard({ y, updated }) {
   const scopes = [
     ["Window", "12 months", "Rolling UTC interval"],
     ["Contributions", "Profile-wide", "Private details anonymized"],
@@ -409,7 +442,7 @@ function provenanceCard({ updated }) {
     ["Quality Evidence", "Not published", "Private by design"],
   ];
   return `
-    <g transform="translate(28 1379)">
+    <g transform="translate(28 ${y})">
       <text class="heading" x="0" y="0">Metrics &amp; Data Provenance</text>
       <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated ${escapeXml(updated)} BRT</text>
       <rect class="panel" x="0" y="20" width="776" height="144" rx="10"/>
@@ -532,6 +565,7 @@ const totalIssues = collection.totalIssueContributions;
 const totalCommits = collection.totalCommitContributions;
 const totalReviews = collection.totalPullRequestReviewContributions;
 const languages = languageStats(repos);
+const workActivity = await readWorkActivity(WORK_ACTIVITY_PATH, now);
 
 const contributionMixTotal = totalCommits + totalIssues + totalPrs + totalReviews;
 const contributionMixDenominator = Math.max(contributionMixTotal, 1);
@@ -570,11 +604,14 @@ const metricsDocument = {
     publicRepositories: publicRepos,
     publicStars,
   },
+  ...(workActivity ? { repositoryWork: workActivity } : {}),
   products: projects.map(({ name, tagline, stage, evidence }) => ({ name, tagline, stage, evidence })),
 };
 const previousMetrics = await readPreviousMetrics(METRICS_OUT);
 validateMetrics(metricsDocument, days.length, previousMetrics);
-const PROJECTS_SECTION_Y = 1589;
+const WORK_SECTION_Y = 852;
+const WORK_SECTION_SPACING = workActivity ? 292 : 0;
+const PROJECTS_SECTION_Y = 1589 + WORK_SECTION_SPACING;
 const PUBLIC_LANGUAGES_Y = PROJECTS_SECTION_Y + Math.ceil(projects.length / 2) * 125 + 54;
 const PUBLIC_LANGUAGES_HEIGHT = 32 * Math.max(languages.length, 1) + 16;
 const SVG_HEIGHT = PUBLIC_LANGUAGES_Y + 20 + PUBLIC_LANGUAGES_HEIGHT + 28;
@@ -587,7 +624,7 @@ const stats = [
 ];
 const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIGHT}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Fernando Parreiras — GitHub activity and AI architecture</title>
-  <desc id="desc">Selected AI architecture and engineering languages, GitHub activity counts and charts, contribution calendar, data provenance, and twelve product contexts. The public repository language chart at the end reports GitHub byte shares.</desc>
+  <desc id="desc">Selected AI architecture and engineering languages, GitHub activity counts and charts, contribution calendar, data provenance, and twelve product contexts. ${workActivity ? "Repository work is shown in a separate snapshot with its own scope and collection date. " : ""}The public repository language chart at the end reports GitHub byte shares.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
     .bg { fill: #ffffff; }
@@ -689,20 +726,22 @@ const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIG
     <text class="muted small" x="722" y="155">More</text>
   </g>
 
-  <g transform="translate(28 852)">
-    <text class="heading" x="0" y="0">Activity Overview</text>
+  ${workActivity ? repositoryWorkCard({ y: WORK_SECTION_Y, activity: workActivity }) : ""}
+
+  <g transform="translate(28 ${WORK_SECTION_Y + WORK_SECTION_SPACING})">
+    <text class="heading" x="0" y="0">GitHub Calendar Activity</text>
     <text class="muted small" x="776" y="0" text-anchor="end">Daily + on-demand refresh</text>
     ${metricCard({ x: 0, title: "Contributions", value: fmt(totalContributions), detail: "Last 12 months", values: contributionSeries })}
-    ${metricCard({ x: 198, title: "Pull Requests", value: fmt(totalPrs), detail: "API-visible authored", values: prSeries })}
-    ${metricCard({ x: 396, title: "Issues", value: fmt(totalIssues), detail: "API-visible authored", values: issueSeries })}
+    ${metricCard({ x: 198, title: "Calendar PRs", value: fmt(totalPrs), detail: "Credential-visible subset", values: prSeries })}
+    ${metricCard({ x: 396, title: "Calendar Issues", value: fmt(totalIssues), detail: "Credential-visible subset", values: issueSeries })}
     ${metricCard({ x: 594, title: "Repositories", value: fmt(publicRepos), detail: "Public owner repos" })}
   </g>
 
-  <g transform="translate(28 1055)">
+  <g transform="translate(28 ${1055 + WORK_SECTION_SPACING})">
     <text class="heading" x="0" y="0">Git Pulse</text>
-    <text class="muted small" x="114" y="0">Last 12 months</text>
+    <text class="muted small" x="114" y="0">GitHub calendar · last 12 months</text>
     ${pulseCard({ x: 0, y: 20, title: "Commits", value: fmt(totalCommits), detail: "API-visible activity" })}
-    ${pulseCard({ x: 191, y: 20, title: "PR Reviews", value: fmt(totalReviews), detail: "API-visible reviews" })}
+    ${pulseCard({ x: 191, y: 20, title: "Calendar PR Reviews", value: fmt(totalReviews), detail: "Credential-visible subset" })}
     ${pulseCard({ x: 0, y: 114, title: "Active Days", value: fmt(activeDays), detail: `${Math.round((activeDays / days.length) * 100)}% of days` })}
     ${pulseCard({ x: 191, y: 114, title: "Avg Active Day", value: averageActiveDay.toFixed(1), detail: "Contributions/day" })}
     ${pulseCard({ x: 0, y: 208, title: "Best Day", value: fmt(bestDay.contributionCount), detail: dateLabel(bestDay.date) })}
@@ -710,7 +749,7 @@ const svg = `<svg width="832" height="${SVG_HEIGHT}" viewBox="0 0 832 ${SVG_HEIG
     ${contributionMixCard({ x: 382, y: 20, mix: contributionMix, total: contributionMixTotal })}
   </g>
 
-  ${provenanceCard({ updated })}
+  ${provenanceCard({ y: 1379 + WORK_SECTION_SPACING, updated })}
 
   <g transform="translate(28 ${PROJECTS_SECTION_Y})">
     <text class="heading" x="0" y="0">Architecture &amp; Product Contexts</text>
@@ -759,17 +798,42 @@ Updated **${updated}** · [exact UTC window and JSON](assets/profile-metrics.jso
 | --- | ---: |
 | Profile contributions | ${fmt(totalContributions)} |
 | Anonymized private contributions | ${fmt(privateContributions)} |
-| API-visible commits | ${fmt(totalCommits)} |
-| API-visible authored pull requests | ${fmt(totalPrs)} |
-| API-visible authored issues | ${fmt(totalIssues)} |
-| API-visible formal PR reviews | ${fmt(totalReviews)} |
+| Calendar-visible commits | ${fmt(totalCommits)} |
+| Calendar-visible authored pull requests | ${fmt(totalPrs)} |
+| Calendar-visible authored issues | ${fmt(totalIssues)} |
+| Calendar-visible PR reviews | ${fmt(totalReviews)} |
 | Active days | ${fmt(activeDays)} |
 | Current / longest streak | ${fmt(currentStreak)} / ${fmt(longestStreak)} days |
 | Public owner repositories / stars | ${fmt(publicRepos)} / ${fmt(publicStars)} |
 | Followers | ${fmt(followers)} |
 
-Private activity is aggregated; the API-visible breakdown does not classify all private contributions. Counts include eligible automated activity and do not measure human effort or product readiness. [Methodology and limitations](docs/profile-metrics-methodology.md).
+The breakdown above comes from the contribution calendar visible to the workflow. GitHub also reports private contributions as an anonymized aggregate. The repository work snapshot below measures review submissions, authored items and current assignments separately. [Methodology and limitations](docs/profile-metrics-methodology.md).
 <!-- profile-metrics:end -->`;
-  await fs.writeFile(README_PATH, readme.replace(dashboardUrlPattern, assetUrl).replace(snapshotPattern, snapshot), "utf8");
+  let nextReadme = readme.replace(dashboardUrlPattern, assetUrl).replace(snapshotPattern, snapshot);
+  if (workActivity) {
+    const workPattern = /<!-- profile-work:start -->[\s\S]*?<!-- profile-work:end -->/;
+    if (!workPattern.test(readme)) {
+      throw new Error(`Could not find the repository work markers in ${README_PATH}`);
+    }
+    const { collectedAt, window, totals } = workActivity;
+    const workSnapshot = `<!-- profile-work:start -->
+Authenticated snapshot collected on **${collectedAt.slice(0, 10)} UTC** across NEEDYU, Tech Human and personal repositories visible to the account. Review and authorship window: **${window.from.slice(0, 10)} to ${window.to.slice(0, 10)} UTC** (end date excluded). Open assignments reflect the collection date.
+
+| Repository activity | Count |
+| --- | ---: |
+| Pull requests reviewed | ${fmt(totals.reviewedPullRequests)} |
+| Submitted reviews | ${fmt(totals.reviewEvents)} |
+| Pull requests approved | ${fmt(totals.approvedPullRequests)} |
+| Approval submissions | ${fmt(totals.approvalEvents)} |
+| Issues opened | ${fmt(totals.authoredIssues)} |
+| Open issues assigned | ${fmt(totals.assignedOpenIssues)} |
+| Pull requests opened | ${fmt(totals.authoredPullRequests)} |
+| Open pull requests assigned | ${fmt(totals.assignedOpenPullRequests)} |
+
+[Aggregate source and timestamp](${WORK_ACTIVITY_PATH}) · [Definitions and coverage](docs/profile-metrics-methodology.md#repository-work-snapshot)
+<!-- profile-work:end -->`;
+    nextReadme = nextReadme.replace(workPattern, workSnapshot);
+  }
+  await fs.writeFile(README_PATH, nextReadme, "utf8");
   console.log(`Updated ${README_PATH} to reference ${OUT}`);
 }

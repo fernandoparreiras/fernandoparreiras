@@ -11,11 +11,11 @@ I turn complex business problems into practical AI products and operating system
 [![Tech Human](https://img.shields.io/badge/Tech_Human-Humanized_Technology-111827?style=for-the-badge&logo=google-chrome&logoColor=white)](https://techhuman.com.br)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-fernandoparreiras-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fernandoparreiras)
 
-[Activity](#github-activity) · [Current work](#current-work) · [Technology stack](#platform-stack) · [AI architecture](#ai-architecture) · [Public repositories](#public-repositories)
+[Activity](#github-activity) · [Repository work](#repository-work) · [Current work](#current-work) · [Technology stack](#platform-stack) · [AI architecture](#ai-architecture) · [Public repositories](#public-repositories)
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-engineering.svg?v=46775634043" alt="Fernando Parreiras dashboard with the AI engineering stack, activity trends, contribution calendar, project status, and a separate chart for the public repository language mix. Exact activity counts follow in the table." width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-work.svg" alt="Fernando Parreiras dashboard with the AI engineering stack, repository work, GitHub contribution calendar, project status, and public repository language chart. Exact activity and repository work counts follow in the tables." width="100%" />
 
 <!-- profile-metrics:start -->
 Updated **2026-12-01** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
@@ -35,6 +35,11 @@ Updated **2026-12-01** · [exact UTC window and JSON](assets/profile-metrics.jso
 
 Private activity is aggregated; the API-visible breakdown does not classify all private contributions. Counts include eligible automated activity and do not measure human effort or product readiness. [Methodology and limitations](docs/profile-metrics-methodology.md).
 <!-- profile-metrics:end -->
+
+## Repository Work
+
+<!-- profile-work:start -->
+<!-- profile-work:end -->
 
 ## Start Here
 
