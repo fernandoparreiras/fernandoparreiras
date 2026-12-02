@@ -15,30 +15,44 @@ I turn complex business problems into practical AI products and operating system
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-work.svg" alt="Fernando Parreiras dashboard with the AI engineering stack, repository work, GitHub contribution calendar, project status, and public repository language chart. Exact activity and repository work counts follow in the tables." width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-work.svg?v=46787212510" alt="Fernando Parreiras dashboard with the AI engineering stack, repository work, GitHub contribution calendar, project status, and public repository language chart. Exact activity and repository work counts follow in the tables." width="100%" />
 
 <!-- profile-metrics:start -->
 Updated **2026-12-01** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
-| Profile contributions | 22,006 |
-| Anonymized private contributions | 21,687 |
-| API-visible commits | 206 |
-| API-visible authored pull requests | 97 |
-| API-visible authored issues | 13 |
-| API-visible formal PR reviews | 1 |
-| Active days | 250 |
-| Current / longest streak | 21 / 35 days |
+| Profile contributions | 22,010 |
+| Anonymized private contributions | 21,690 |
+| Calendar-visible commits | 207 |
+| Calendar-visible authored pull requests | 97 |
+| Calendar-visible authored issues | 13 |
+| Calendar-visible PR reviews | 1 |
+| Active days | 251 |
+| Current / longest streak | 22 / 35 days |
 | Public owner repositories / stars | 2 / 2 |
 | Followers | 16 |
 
-Private activity is aggregated; the API-visible breakdown does not classify all private contributions. Counts include eligible automated activity and do not measure human effort or product readiness. [Methodology and limitations](docs/profile-metrics-methodology.md).
+The breakdown above comes from the contribution calendar visible to the workflow. GitHub also reports private contributions as an anonymized aggregate. The repository work snapshot below measures review submissions, authored items and current assignments separately. [Methodology and limitations](docs/profile-metrics-methodology.md).
 <!-- profile-metrics:end -->
 
 ## Repository Work
 
 <!-- profile-work:start -->
+Authenticated snapshot collected on **2026-12-02 UTC** across NEEDYU, Tech Human and personal repositories visible to the account. Review and authorship window: **2025-12-02 to 2026-12-02 UTC** (end date excluded). Open assignments reflect the collection date.
+
+| Repository activity | Count |
+| --- | ---: |
+| Pull requests reviewed | 599 |
+| Submitted reviews | 1,170 |
+| Pull requests approved | 235 |
+| Approval submissions | 268 |
+| Issues opened | 4,126 |
+| Open issues assigned | 711 |
+| Pull requests opened | 4,813 |
+| Open pull requests assigned | 27 |
+
+[Aggregate source and timestamp](assets/profile-work-activity.json) · [Definitions and coverage](docs/profile-metrics-methodology.md#repository-work-snapshot)
 <!-- profile-work:end -->
 
 ## Start Here
