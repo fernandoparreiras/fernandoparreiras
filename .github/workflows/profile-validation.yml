@@ -28,5 +28,7 @@ jobs:
       - name: Check syntax and synthetic regression cases
         run: |
           node --check scripts/generate-profile-dashboard.mjs
+          node --check scripts/collect-profile-work-activity.mjs
           node --test scripts/generate-profile-dashboard.test.mjs
           node -e 'JSON.parse(require("node:fs").readFileSync("assets/profile-metrics.json", "utf8"))'
+          node --input-type=module -e 'import { readWorkActivity } from "./scripts/profile-work-activity.mjs"; if (!await readWorkActivity("assets/profile-work-activity.json", new Date())) throw new Error("Missing repository work snapshot")'

@@ -44,6 +44,14 @@ The [aggregate snapshot](../assets/profile-work-activity.json) measures activity
 
 Coverage depends on GitHub's search index and the authenticated account's access. Account attribution indicates who GitHub recorded for the event. Organization activity can include automation or assisted work. The public files contain aggregate counts and dates. The daily workflow refreshes the calendar while carrying forward the last authenticated repository snapshot and its collection date.
 
+To refresh the repository snapshot, run the local collector with the GitHub CLI signed in as the profile owner. The optional date is the exclusive UTC end of the authorship and review window and defaults to the start of today UTC. Write the output to a temporary file, check the result and its scope, and then update the public aggregate in `assets/profile-work-activity.json`.
+
+```sh
+node scripts/collect-profile-work-activity.mjs > /tmp/profile-work-activity.json
+```
+
+The collector refuses incomplete searches or review pages. See GitHub's documentation on [issue and PR search](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests) and [submitted reviews](https://docs.github.com/en/rest/pulls/reviews#list-reviews-for-a-pull-request).
+
 ## Deliberate exclusions
 
 Private CI, security, SAST, smoke, and specification-gate totals are not published by this profile. Lack of public visibility is shown as **not published**, never as zero.
