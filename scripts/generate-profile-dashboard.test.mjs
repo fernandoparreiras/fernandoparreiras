@@ -8,14 +8,17 @@ import test from "node:test";
 
 const generator = fileURLToPath(new URL("./generate-profile-dashboard.mjs", import.meta.url));
 
-async function generate(t, counts, { previous, markers = true, repositories = [] } = {}) {
+async function generate(t, counts, { previous, markers = true, repositories = [], work } = {}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "profile-dashboard-test-"));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
-  const readme = `<img src="https://raw.githubusercontent.com/example/example/main/assets/profile-dashboard.svg" />\n${markers ? "<!-- profile-metrics:start -->old<!-- profile-metrics:end -->" : ""}\n`;
+  const readme = `<img src="https://raw.githubusercontent.com/example/example/main/assets/profile-dashboard.svg" />\n${markers ? "<!-- profile-metrics:start -->old<!-- profile-metrics:end -->" : ""}\n<!-- profile-work:start --><!-- profile-work:end -->\n`;
   await fs.writeFile(path.join(directory, "README.md"), readme);
   await fs.mkdir(path.join(directory, "assets"));
   if (previous) {
     await fs.writeFile(path.join(directory, "assets/profile-metrics.json"), JSON.stringify(previous));
+  }
+  if (work) {
+    await fs.writeFile(path.join(directory, "assets/profile-work-activity.json"), JSON.stringify(work));
   }
   const days = counts.map((contributionCount, index) => ({
     date: `2026-11-${13 + index}`,
@@ -65,7 +68,7 @@ async function generate(t, counts, { previous, markers = true, repositories = []
   return {
     metrics: JSON.parse(await fs.readFile(path.join(directory, "assets/profile-metrics.json"), "utf8")),
     readme: await fs.readFile(path.join(directory, "README.md"), "utf8"),
-    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard-engineering.svg"), "utf8"),
+    svg: await fs.readFile(path.join(directory, "assets/profile-dashboard-work.svg"), "utf8"),
   };
 }
 
@@ -80,10 +83,33 @@ test("an interrupted streak stays zero and unclassified private activity is not 
   assert.match(svg, /0 API-visible classified actions/);
   assert.doesNotMatch(svg, /NaN|Infinity/);
   assert.match(readme, /Profile contributions \| 4/);
-  assert.match(readme, /API-visible authored pull requests \| 0/);
+  assert.match(readme, /Calendar-visible authored pull requests \| 0/);
   assert.match(readme, /Updated \*\*2026-11-16\*\*/);
-  assert.match(readme, /profile-dashboard-engineering\.svg\?v=synthetic-run/);
+  assert.match(readme, /profile-dashboard-work\.svg\?v=synthetic-run/);
   assert.equal((readme.match(/<!-- profile-metrics:start -->/g) || []).length, 1);
+});
+
+test("repository work is preserved alongside a separate calendar and carries no raw records", async (t) => {
+  const work = {
+    schemaVersion: 1,
+    collectedAt: "2026-11-10T12:00:00.000Z",
+    window: { from: "2025-11-10T00:00:00.000Z", to: "2026-11-10T00:00:00.000Z" },
+    totals: {
+      reviewEvents: 305, reviewedPullRequests: 260, approvalEvents: 213, approvedPullRequests: 205,
+      authoredIssues: 800, assignedOpenIssues: 300, authoredPullRequests: 700, assignedOpenPullRequests: 20,
+    },
+    raw: ["PRIVATE_REPOSITORY_SENTINEL"],
+  };
+  const { metrics, readme, svg } = await generate(t, [2, 2, 0, 0], { work });
+  assert.equal(metrics.github.pullRequestReviews, 0);
+  assert.deepEqual(metrics.repositoryWork.totals, work.totals);
+  assert.match(svg, /Repository Work.*PRs Reviewed.*>260<.*305 review events/s);
+  assert.match(readme, /Open issues assigned \| 300/);
+  assert.match(readme, /collected on \*\*2026-11-10 UTC\*\*/);
+  assert.doesNotMatch(JSON.stringify(metrics) + readme + svg, /PRIVATE_REPOSITORY_SENTINEL/);
+  await assert.rejects(generate(t, [2, 2, 0, 0], {
+    work: { ...work, totals: { ...work.totals, approvalEvents: 306 } },
+  }), /Repository work review counts are inconsistent/);
 });
 
 test("an HTML-heavy public sample stays separate from the product engineering stack", async (t) => {

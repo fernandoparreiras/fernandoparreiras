@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T00:04:37.639Z",
+  "generatedAt": "2026-12-02T01:26:34.244Z",
   "generatedLocalDate": "2026-12-01",
   "displayTimeZone": "America/Sao_Paulo",
   "window": {
-    "from": "2025-12-02T00:04:37.639Z",
-    "to": "2026-12-02T00:04:37.639Z",
+    "from": "2025-12-02T01:26:34.244Z",
+    "to": "2026-12-02T01:26:34.244Z",
     "basis": "rolling-12-months-utc"
   },
   "scope": {
@@ -16,14 +16,14 @@
     "qualityEvidence": "Not published from private repositories; absence is not reported as zero"
   },
   "github": {
-    "contributions": 22006,
-    "privateContributions": 21687,
-    "commits": 206,
+    "contributions": 22010,
+    "privateContributions": 21690,
+    "commits": 207,
     "pullRequests": 97,
     "issues": 13,
     "pullRequestReviews": 1,
-    "activeDays": 250,
-    "currentStreak": 21,
+    "activeDays": 251,
+    "currentStreak": 22,
     "longestStreak": 35,
     "bestDay": {
       "date": "2026-07-11",
@@ -32,6 +32,24 @@
     "followers": 16,
     "publicRepositories": 2,
     "publicStars": 2
+  },
+  "repositoryWork": {
+    "schemaVersion": 1,
+    "collectedAt": "2026-12-02T01:23:46.441Z",
+    "window": {
+      "from": "2025-12-02T00:00:00.000Z",
+      "to": "2026-12-02T00:00:00.000Z"
+    },
+    "totals": {
+      "reviewEvents": 1170,
+      "reviewedPullRequests": 599,
+      "approvalEvents": 268,
+      "approvedPullRequests": 235,
+      "authoredIssues": 4126,
+      "assignedOpenIssues": 711,
+      "authoredPullRequests": 4813,
+      "assignedOpenPullRequests": 27
+    }
   },
   "products": [
     {
