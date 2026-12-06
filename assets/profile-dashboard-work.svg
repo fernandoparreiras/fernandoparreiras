@@ -69,10 +69,10 @@
     <rect class="panel" x="0" y="20" width="382" height="178" rx="10"/>
 
     <text class="body" x="18" y="52">Total contributions (last year)</text>
-    <text class="number" x="362" y="52" text-anchor="end" font-size="18">22,306</text>
+    <text class="number" x="362" y="52" text-anchor="end" font-size="18">22,308</text>
     <line class="rule" x1="18" y1="63" x2="364" y2="63"/>
     <text class="body" x="18" y="84">Private contributions</text>
-    <text class="number" x="362" y="84" text-anchor="end" font-size="18">21,967</text>
+    <text class="number" x="362" y="84" text-anchor="end" font-size="18">21,968</text>
     <line class="rule" x1="18" y1="95" x2="364" y2="95"/>
     <text class="body" x="18" y="116">Public repositories</text>
     <text class="number" x="362" y="116" text-anchor="end" font-size="18">2</text>
@@ -106,19 +106,24 @@
 
   <g transform="translate(28 637)">
     <text class="heading" x="0" y="0">Contributions (last year)</text>
-    <text class="muted small" x="776" y="0" text-anchor="end">Updated 2026-12-05 BRT</text>
+    <text class="muted small" x="776" y="0" text-anchor="end">Updated 2026-12-06 BRT</text>
     <rect class="panel" x="0" y="20" width="776" height="150" rx="10"/>
     <text class="muted small" x="16" y="76">Mon</text>
     <text class="muted small" x="16" y="102">Wed</text>
     <text class="muted small" x="16" y="128">Fri</text>
     <text class="muted small" x="58" y="45">Dec</text>
+<rect class="heat-0" x="58" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="58" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="58" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="58" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="58" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="58" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="58" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="71" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="71" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="71" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="71" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="71" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="71" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="71" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="71" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="71" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="84" y="53" width="10" height="10" rx="2"/>
@@ -133,53 +138,53 @@
 <rect class="heat-0" x="97" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="97" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="97" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="97" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="97" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="110" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="110" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="110" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="110" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="97" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="97" y="131" width="10" height="10" rx="2"/>
 <text class="muted small" x="110" y="45">Jan</text>
+<rect class="heat-1" x="110" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="110" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="110" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="110" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="110" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="110" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="110" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="110" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="123" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="123" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="123" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="123" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="123" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="123" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="123" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="123" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="123" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="136" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="136" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="136" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="136" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="136" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="136" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="136" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="136" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="136" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="136" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="149" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="149" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="149" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="149" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="149" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="149" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="149" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="149" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="149" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="149" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="149" y="131" width="10" height="10" rx="2"/>
+<text class="muted small" x="162" y="45">Feb</text>
 <rect class="heat-0" x="162" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="162" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="162" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="162" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="162" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="162" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="162" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="162" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="162" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="162" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="162" y="131" width="10" height="10" rx="2"/>
-<text class="muted small" x="175" y="45">Feb</text>
-<rect class="heat-0" x="175" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="175" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="175" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="175" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="175" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="175" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="175" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="175" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="175" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="175" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="175" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="188" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="188" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="188" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="188" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="188" y="92" width="10" height="10" rx="2"/>
@@ -189,307 +194,301 @@
 <rect class="heat-0" x="201" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="201" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="201" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="201" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="201" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="201" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="201" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="201" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="201" y="131" width="10" height="10" rx="2"/>
+<text class="muted small" x="214" y="45">Mar</text>
 <rect class="heat-0" x="214" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="214" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="214" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="214" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="214" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="214" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="214" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="214" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="214" y="131" width="10" height="10" rx="2"/>
-<text class="muted small" x="227" y="45">Mar</text>
 <rect class="heat-0" x="227" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="227" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="227" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="227" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="227" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="227" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="227" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="227" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="227" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="227" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="240" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="240" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="240" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="240" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="240" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="240" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="240" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="240" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="240" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="253" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="253" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="253" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="253" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="253" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="253" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="253" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="253" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="253" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="266" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="266" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="266" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="266" y="79" width="10" height="10" rx="2"/>
+<text class="muted small" x="266" y="45">Apr</text>
 <rect class="heat-1" x="266" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="266" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="266" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="266" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="279" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="279" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="266" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="266" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="266" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="279" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="279" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="279" y="79" width="10" height="10" rx="2"/>
-<text class="muted small" x="279" y="45">Apr</text>
 <rect class="heat-1" x="279" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="279" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="279" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="279" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="292" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="292" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="292" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="292" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="292" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="279" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="279" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="279" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="292" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="292" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="292" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="292" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="292" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="292" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="292" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="305" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="305" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="305" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="305" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="305" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="305" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="305" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="318" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="318" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="318" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="292" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="305" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="305" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="305" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="305" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="305" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="305" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="305" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="318" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="318" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="318" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="318" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-0" x="318" y="105" width="10" height="10" rx="2"/>
+<text class="muted small" x="318" y="45">May</text>
 <rect class="heat-0" x="318" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="318" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="331" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="331" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="331" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="331" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="331" y="105" width="10" height="10" rx="2"/>
-<text class="muted small" x="331" y="45">May</text>
-<rect class="heat-0" x="331" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="318" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="331" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="331" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="331" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="331" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="331" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="331" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="331" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="344" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="344" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="344" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="344" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="344" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="344" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="344" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="344" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="344" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="344" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="357" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="357" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="357" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="357" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="357" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="357" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="357" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="357" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="370" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="370" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="370" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="370" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="370" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="370" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="370" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="370" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="370" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="383" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="383" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="383" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="383" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="383" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="383" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="383" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="396" y="53" width="10" height="10" rx="2"/>
-<text class="muted small" x="396" y="45">Jun</text>
+<rect class="heat-1" x="370" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="383" y="53" width="10" height="10" rx="2"/>
+<text class="muted small" x="383" y="45">Jun</text>
+<rect class="heat-1" x="383" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="383" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="383" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="383" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="383" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="383" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="396" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="396" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="396" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="396" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="396" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="396" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="396" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="409" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="409" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="396" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="396" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="396" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="409" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="409" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="409" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="409" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="409" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="409" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="409" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="422" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="409" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="409" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="409" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="422" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="422" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="422" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="422" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="422" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="422" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="422" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="422" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="422" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="435" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="422" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="435" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="435" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="435" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="435" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="435" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="435" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="435" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="448" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="448" y="66" width="10" height="10" rx="2"/>
+<text class="muted small" x="435" y="45">Jul</text>
+<rect class="heat-1" x="435" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="435" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="435" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="435" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="448" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="448" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="448" y="79" width="10" height="10" rx="2"/>
-<text class="muted small" x="448" y="45">Jul</text>
-<rect class="heat-1" x="448" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="448" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="448" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="448" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="461" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="448" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="448" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="448" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="448" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="461" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="461" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="461" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="461" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="461" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="461" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="461" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="461" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="461" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="474" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="461" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="461" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="474" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="474" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="474" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="474" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="474" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="474" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="474" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="474" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="474" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="474" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="487" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="487" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="487" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="487" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="487" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="487" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="487" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="487" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="487" y="118" width="10" height="10" rx="2"/>
+<text class="muted small" x="487" y="45">Aug</text>
 <rect class="heat-1" x="487" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="500" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="500" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="500" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="500" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="500" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="500" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="500" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="500" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="500" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="500" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="500" y="118" width="10" height="10" rx="2"/>
-<text class="muted small" x="500" y="45">Aug</text>
-<rect class="heat-1" x="500" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="500" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-4" x="513" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-3" x="513" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="513" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="513" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-3" x="513" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="513" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="513" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="513" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="526" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="513" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="513" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="513" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="526" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-3" x="526" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="526" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="526" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="526" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="526" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="526" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="526" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="526" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="526" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="526" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="526" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="539" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="539" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="539" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-4" x="539" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="539" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="539" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="539" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="539" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="552" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="539" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="539" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="539" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="539" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="552" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="552" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="552" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="552" y="92" width="10" height="10" rx="2"/>
+<text class="muted small" x="552" y="45">Sep</text>
+<rect class="heat-2" x="552" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="552" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="552" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="552" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="552" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="552" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="565" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="565" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="565" y="66" width="10" height="10" rx="2"/>
-<text class="muted small" x="565" y="45">Sep</text>
 <rect class="heat-2" x="565" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="565" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="565" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="565" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="565" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="565" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="565" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="565" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="578" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="578" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="578" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="578" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="578" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="578" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="578" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="578" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="578" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="578" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="578" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="578" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-3" x="591" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="591" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="591" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="591" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="591" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="591" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="591" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="591" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="591" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="591" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="591" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="604" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="604" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="604" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="604" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="604" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="604" y="92" width="10" height="10" rx="2"/>
+<text class="muted small" x="604" y="45">Oct</text>
 <rect class="heat-2" x="604" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="604" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="604" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="617" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="604" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="604" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="617" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="617" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="617" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="617" y="92" width="10" height="10" rx="2"/>
-<text class="muted small" x="617" y="45">Oct</text>
+<rect class="heat-3" x="617" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="617" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="617" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="617" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="617" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="630" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="617" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="617" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="630" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="630" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="630" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="630" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="630" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="630" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="630" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="643" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="643" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="643" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="643" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="643" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="643" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="630" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="630" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="630" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="630" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="630" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="643" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="643" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="643" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="643" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="643" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="643" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="643" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="656" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="656" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="656" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="656" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="656" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="656" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="656" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="656" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="656" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="656" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="656" y="131" width="10" height="10" rx="2"/>
+<text class="muted small" x="669" y="45">Nov</text>
 <rect class="heat-2" x="669" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="669" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="669" y="66" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="669" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="669" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="669" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="669" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="669" y="131" width="10" height="10" rx="2"/>
-<text class="muted small" x="682" y="45">Nov</text>
-<rect class="heat-2" x="682" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="682" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="682" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="682" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="669" y="105" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="669" y="118" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="669" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-3" x="682" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="682" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="682" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="682" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="682" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="682" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="682" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="682" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-3" x="695" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="695" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-0" x="695" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="695" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="695" y="66" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="695" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="695" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="695" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="695" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="695" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-3" x="708" y="53" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="708" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="708" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="708" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-4" x="708" y="79" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="708" y="92" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="708" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="708" y="118" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="708" y="131" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="721" y="53" width="10" height="10" rx="2"/>
 <rect class="heat-2" x="721" y="66" width="10" height="10" rx="2"/>
-<rect class="heat-4" x="721" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="721" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="721" y="105" width="10" height="10" rx="2"/>
+<text class="muted small" x="721" y="45">Dec</text>
+<rect class="heat-2" x="721" y="79" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="721" y="92" width="10" height="10" rx="2"/>
+<rect class="heat-2" x="721" y="105" width="10" height="10" rx="2"/>
 <rect class="heat-1" x="721" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="721" y="131" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="734" y="53" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="734" y="66" width="10" height="10" rx="2"/>
-<text class="muted small" x="734" y="45">Dec</text>
-<rect class="heat-2" x="734" y="79" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="734" y="92" width="10" height="10" rx="2"/>
-<rect class="heat-2" x="734" y="105" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="734" y="118" width="10" height="10" rx="2"/>
-<rect class="heat-1" x="734" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-1" x="721" y="131" width="10" height="10" rx="2"/>
+<rect class="heat-0" x="734" y="53" width="10" height="10" rx="2"/>
     <text class="muted small" x="599" y="155">Less</text>
     <rect class="heat-0" x="638" y="145" width="10" height="10" rx="2"/><rect class="heat-1" x="654" y="145" width="10" height="10" rx="2"/><rect class="heat-2" x="670" y="145" width="10" height="10" rx="2"/><rect class="heat-3" x="686" y="145" width="10" height="10" rx="2"/><rect class="heat-4" x="702" y="145" width="10" height="10" rx="2"/>
     <text class="muted small" x="722" y="155">More</text>
@@ -544,10 +543,10 @@
     <g transform="translate(0 20)">
       <rect class="panel" width="182" height="138" rx="10"/>
       <text class="body" x="16" y="28">Contributions</text>
-      <text class="number" x="16" y="63" font-size="32">22,306</text>
+      <text class="number" x="16" y="63" font-size="32">22,308</text>
       <text class="muted small" x="16" y="85">Last 12 months</text>
       <line class="rule" x1="16" y1="121" x2="166" y2="121"/>
-      <polyline class="chart-line" points="16.0,118.6 29.6,120.8 43.3,119.5 56.9,111.9 70.5,106.9 84.2,104.1 97.8,107.5 111.5,95.0 125.1,98.9 138.7,97.2 152.4,103.8 166.0,118.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="chart-line" points="16.0,118.6 29.6,120.8 43.3,119.5 56.9,111.9 70.5,106.9 84.2,104.1 97.8,107.5 111.5,95.0 125.1,98.9 138.7,97.2 152.4,103.8 166.0,118.6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
     <g transform="translate(198 20)">
@@ -584,7 +583,7 @@
     <g transform="translate(0 20)">
       <rect class="panel" width="182" height="82" rx="10"/>
       <text class="body" x="15" y="23">Commits</text>
-      <text class="number" x="15" y="50" font-size="24">219</text>
+      <text class="number" x="15" y="50" font-size="24">220</text>
       <text class="muted small" x="15" y="71">API-visible activity</text>
     </g>
 
@@ -599,7 +598,7 @@
       <rect class="panel" width="182" height="82" rx="10"/>
       <text class="body" x="15" y="23">Active Days</text>
       <text class="number" x="15" y="50" font-size="24">254</text>
-      <text class="muted small" x="15" y="71">69% of days</text>
+      <text class="muted small" x="15" y="71">70% of days</text>
     </g>
 
     <g transform="translate(191 114)">
@@ -626,14 +625,14 @@
     <g transform="translate(382 20)">
       <rect class="panel" width="394" height="270" rx="10"/>
       <text class="subtitle" x="18" y="31">Calendar Contribution Mix</text>
-      <text class="muted small" x="18" y="52">337 API-visible classified actions, last 12 months</text>
+      <text class="muted small" x="18" y="52">338 API-visible classified actions, last 12 months</text>
       <line class="rule" x1="99" y1="154" x2="295" y2="154"/>
       <line class="rule" x1="197" y1="112" x2="197" y2="196"/>
-      <line class="chart-line" x1="197" y1="154" x2="133.31454005934717" y2="154" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="chart-mark" cx="133.31454005934717" cy="154" r="3"/><line class="chart-line" x1="197" y1="154" x2="200.78041543026706" y2="154" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="chart-mark" cx="200.78041543026706" cy="154" r="3"/><line class="chart-line" x1="197" y1="154" x2="197" y2="153.8753709198813" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="chart-mark" cx="197" cy="153.8753709198813" r="3"/><line class="chart-line" x1="197" y1="154" x2="197" y2="166.96142433234422" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="chart-mark" cx="197" cy="166.96142433234422" r="3"/>
+      <line class="chart-line" x1="197" y1="154" x2="133.2130177514793" y2="154" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="chart-mark" cx="133.2130177514793" cy="154" r="3"/><line class="chart-line" x1="197" y1="154" x2="200.76923076923077" y2="154" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="chart-mark" cx="200.76923076923077" cy="154" r="3"/><line class="chart-line" x1="197" y1="154" x2="197" y2="153.87573964497042" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="chart-mark" cx="197" cy="153.87573964497042" r="3"/><line class="chart-line" x1="197" y1="154" x2="197" y2="166.92307692307693" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="chart-mark" cx="197" cy="166.92307692307693" r="3"/>
       <circle class="chart-mark" cx="197" cy="154" r="3"/>
       <text class="number" x="24" y="142" font-size="17">65%</text>
       <text class="muted small" x="24" y="169">Commits</text>
@@ -649,7 +648,7 @@
 
     <g transform="translate(28 1671)">
       <text class="heading" x="0" y="0">Metrics &amp; Data Provenance</text>
-      <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated 2026-12-05 BRT</text>
+      <text class="muted small" x="776" y="0" text-anchor="end">GitHub API · generated 2026-12-06 BRT</text>
       <rect class="panel" x="0" y="20" width="776" height="144" rx="10"/>
       <text class="muted small" x="18" y="47">Exact counts where available. Private details are anonymized and missing evidence is never shown as zero.</text>
       <line class="rule" x1="18" y1="62" x2="758" y2="62"/>
