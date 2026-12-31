@@ -15,21 +15,21 @@ I turn complex business problems into practical AI products and operating system
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-work.svg?v=52804497814" alt="Fernando Parreiras dashboard with the AI engineering stack, repository work, GitHub contribution calendar, project status, and public repository language chart. Exact activity and repository work counts follow in the tables." width="100%" />
+<img src="https://raw.githubusercontent.com/fernandoparreiras/fernandoparreiras/main/assets/profile-dashboard-work.svg?v=53011821140" alt="Fernando Parreiras dashboard with the AI engineering stack, repository work, GitHub contribution calendar, project status, and public repository language chart. Exact activity and repository work counts follow in the tables." width="100%" />
 
 <!-- profile-metrics:start -->
-Updated **2026-12-30** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
+Updated **2026-12-31** · [exact UTC window and JSON](assets/profile-metrics.json) · scheduled daily via GitHub Actions.
 
 | Rolling 12-month activity | Count |
 | --- | ---: |
-| Profile contributions | 23,176 |
-| Anonymized private contributions | 22,792 |
-| Calendar-visible commits | 259 |
-| Calendar-visible authored pull requests | 109 |
+| Profile contributions | 23,239 |
+| Anonymized private contributions | 22,849 |
+| Calendar-visible commits | 262 |
+| Calendar-visible authored pull requests | 112 |
 | Calendar-visible authored issues | 13 |
 | Calendar-visible PR reviews | 1 |
-| Active days | 276 |
-| Current / longest streak | 21 / 35 days |
+| Active days | 277 |
+| Current / longest streak | 22 / 35 days |
 | Public owner repositories / stars | 2 / 2 |
 | Followers | 17 |
 
