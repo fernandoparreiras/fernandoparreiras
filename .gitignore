@@ -1,1 +1,4 @@
 .DS_Store
+
+# Keep the local photo archive out of the public profile.
+/acervo/fernando-parreiras/
